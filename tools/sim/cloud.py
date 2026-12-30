@@ -1432,15 +1432,15 @@ async def run(o):
     except OSError as e:
         await sim.stop()
         sys.exit("Can't listen: %s" % e)
+    stop = asyncio.Event()
+    for s in (signal.SIGINT, signal.SIGTERM):
+        asyncio.get_running_loop().add_signal_handler(s, stop.set)
     log("Web API %d, MQTT %d, control http://%s:%d, all on %s; the bridge is told %s", sim.http, sim.mqtt, o.bind,
         sim.control, o.bind, o.host)
     log("Sign in as %s with the code %s or the password %s", o.email, o.code, o.password)
     for u in sim.units.values():
         log("%-7s %-19s %s", u.key, u.name, "at home, port %d, protocol %s, says it is at %s" % (
             u.local, u.version, u.robot.ip) if u.local else "through the cloud only" if u.robot else "not a robot")
-    stop = asyncio.Event()
-    for s in (signal.SIGINT, signal.SIGTERM):
-        asyncio.get_running_loop().add_signal_handler(s, stop.set)
     await stop.wait()
     await sim.stop()
 

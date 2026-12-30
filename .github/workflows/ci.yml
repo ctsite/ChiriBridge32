@@ -51,7 +51,7 @@ jobs:
       - name: Shell scripts parse
         run: for f in tools/*.sh; do bash -n "$f"; done
       - name: Python tools compile
-        run: python3 -m compileall -q tools test
+        run: PYTHONPYCACHEPREFIX="$RUNNER_TEMP/pyc" python3 -m compileall -q tools test
       - name: The texts, and a language added by data alone
         run: python3 tools/i18n.py check && python3 tools/i18n.py selftest
       - name: Build options (config/user_config.h)
@@ -81,8 +81,10 @@ jobs:
       - name: Every screen in a browser
         run: node test/web/test_page.mjs
       - name: The website
+        if: ${{ !cancelled() }}
         run: node test/web/test_site.mjs
       - name: Its demo
+        if: ${{ !cancelled() }}
         run: node test/web/test_demo.mjs
 
   firmware:

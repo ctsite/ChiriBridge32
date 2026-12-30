@@ -308,7 +308,9 @@ const FLOWS = {
         ok(w > h ? r.c[0] >= r.v[2] : r.c[1] >= r.v[3], who + (w > h ? ': side by side' : ': one below the other'), {v: r.v, c: r.c});
         ok(!r.hit.length, who + ': nothing on top of something else', r.hit);
         ok(!r.small.length && !r.two.length, who + ': big enough to tap, one line each', [r.small, r.two]);
-        ok(await p.run(`!!document.querySelector('.kb').offsetParent`) === Math.min(w, h) >= 600, who + ': the arrow keys are told where there is a mouse');
+        // A computer without a mouse, as in CI, has none to tell it.
+        const [kb, mouse] = await p.run(`[!!document.querySelector('.kb').offsetParent,matchMedia('(hover: hover) and (pointer: fine)').matches]`);
+        ok(kb === (mouse && Math.min(w, h) >= 600), who + ': the arrow keys are told where there is a mouse', [kb, mouse]);
         const faint = await p.run(FAINT);
         ok(!faint.length, who + ': easy to read', faint.slice(0, 6));
         if (SHOTS) await p.shot(join(SHOTS, `watch-${lang}-${w}x${h}.png`));
