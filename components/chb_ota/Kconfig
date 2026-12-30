@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+menu "ChiriBridge32 firmware updates"
+
+    # Where updates come from is a build option: CHB_OTA_URL in
+    # config/user_config.h, through chb_config_gen.h.
+
+    config CHB_OTA_BUILD
+        string "Build name in release assets"
+        default ""
+        help
+            The <build> part of the release asset chiribridge32-<version>-<build>.bin
+            that this firmware installs. Empty means the chip (esp32, esp32s3,
+            esp32c6). The 4 MB ESP32 build sets esp32-4mb, because its
+            partition layout differs.
+
+    config CHB_FIRMWARE_NAME
+        string "Firmware name reported to the web installer"
+        default "ChiriBridge32"
+        help
+            Reported over Improv serial. The web installer offers an update
+            (no erase) only when this matches its manifest's name, so builds
+            with different partition layouts carry different names.
+
+endmenu

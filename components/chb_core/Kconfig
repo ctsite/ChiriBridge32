@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+menu "ChiriBridge32 robots"
+
+    config CHB_TEST_CLOUD
+        string "Simulated cloud (emulator builds only)"
+        default ""
+        help
+            The address of tools/sim/cloud.py, "http://10.0.2.2:18080".
+            With it the bridge talks to nothing but that program, without
+            TLS. Empty in every build for a board.
+
+endmenu

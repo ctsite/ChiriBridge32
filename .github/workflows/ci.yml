@@ -1,0 +1,90 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  host-tests:
+    name: Host tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      # The tests need cJSON, which the firmware takes from the component
+      # manager (espressif/cjson, at the version dependencies.lock names),
+      # and ESP-IDF's AES (TF-PSA-Crypto's), not the whole SDK.
+      - name: cJSON, and AES from the pinned ESP-IDF
+        run: |
+          . tools/sdk_versions.sh
+          cjson="$(sed -n '/^  espressif\/cjson:/,/^  [a-z]/s/^    version: \(.*\)/\1/p' dependencies.lock)"
+          git clone --depth 1 --branch "v${cjson%%~*}" https://github.com/DaveGamble/cJSON.git "$RUNNER_TEMP/cJSON"
+          idf="$RUNNER_TEMP/esp-idf"
+          git clone --depth 1 --branch "$CHB_IDF_VERSION" --filter=blob:none --sparse \
+            https://github.com/espressif/esp-idf.git "$idf"
+          git -C "$idf" sparse-checkout set components/mbedtls
+          git -C "$idf" submodule update --init --depth 1 components/mbedtls/mbedtls
+          git -C "$idf/components/mbedtls/mbedtls" submodule update --init --depth 1 tf-psa-crypto
+          echo "IDF_PATH=$idf" >> "$GITHUB_ENV"
+          echo "CJSON_DIR=$RUNNER_TEMP/cJSON" >> "$GITHUB_ENV"
+
+      - name: Run
+        run: make -C test/host IDF_PATH="$IDF_PATH" CJSON_DIR="$CJSON_DIR"
+
+  tools:
+    name: Texts, tools and simulated robots
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Shell scripts parse
+        run: for f in tools/*.sh; do bash -n "$f"; done
+      - name: Python tools compile
+        run: python3 -m compileall -q tools test
+      - name: The texts, and a language added by data alone
+        run: python3 tools/i18n.py check && python3 tools/i18n.py selftest
+      - name: Build options (config/user_config.h)
+        run: python3 tools/chb_config.py selftest && python3 tools/chb_config.py show
+      - name: What the website offers on each channel
+        run: python3 test/tools/test_pages.py
+      - name: The simulated robots and cloud
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install -q cryptography
+          "$RUNNER_TEMP/venv/bin/python" tools/sim/selftest.py
+
+  page:
+    name: The bridge's page and the website
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CHROME: google-chrome
+      CHB_SMALL_PAGE: required
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build (fails above 128 KB)
+        run: python3 tools/build_web.py
+      - name: Every screen in a browser
+        run: node test/web/test_page.mjs
+      - name: The website
+        run: node test/web/test_site.mjs
+      - name: Its demo
+        run: node test/web/test_demo.mjs
+
+  firmware:
+    name: Firmware
+    uses: ./.github/workflows/firmware.yml

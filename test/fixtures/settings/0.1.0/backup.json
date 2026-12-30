@@ -1,0 +1,71 @@
+{
+  "chiribridge32_backup": 1,
+  "bridge_id": "7F3A",
+  "firmware": "0.1.0",
+  "created_at": 1767000000,
+  "docs": {
+    "net": {
+      "ssid": "Example Home",
+      "pass": "not-a-real-password"
+    },
+    "ui": {
+      "lang": "zh-Hant",
+      "tz": 480
+    },
+    "admin": {
+      "salt": "00",
+      "hash": "00",
+      "iter": 1
+    },
+    "setup": {
+      "done": true
+    },
+    "plat": {
+      "id": "homekit"
+    },
+    "mqtt": {
+      "enabled": true,
+      "host": "192.0.2.10",
+      "port": 1883,
+      "tls": false,
+      "user": "bridge",
+      "pass": "example",
+      "telemetry_s": 60,
+      "ha": true
+    },
+    "a_rr": {
+      "email": "you@example.org",
+      "region": "eu",
+      "scenes": []
+    },
+    "u00": {
+      "id": "0AbCdEfGhIjKlMnOpQrStU",
+      "model": "roborock.vacuum.a15",
+      "serial": "R000000000001",
+      "slug": "upstairs",
+      "aid": 2,
+      "app_name": "Upstairs",
+      "firmware": "02.16.12",
+      "ip": "192.0.2.60",
+      "features": "0",
+      "feature_ids": [
+        111,
+        115
+      ],
+      "dock": 3,
+      "show": [
+        "battery"
+      ],
+      "rooms": [
+        [
+          16,
+          "Kitchen"
+        ],
+        [
+          17,
+          "Hallway"
+        ]
+      ]
+    }
+  }
+}

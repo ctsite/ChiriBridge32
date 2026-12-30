@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# What Espressif's QEMU needs instead of a board (docs/testing.md). It has no
+# Wi-Fi, so the bridge is on its Ethernet; robots and the cloud are simulated.
+CONFIG_ETH_USE_OPENETH=y
+CONFIG_CHB_TEST_CLOUD="http://10.0.2.2:18080"
+CONFIG_ESPTOOLPY_FLASHMODE_DIO=y
+CONFIG_ESP_CONSOLE_UART_DEFAULT=y
+# It has no clock for the USB port, and the start would wait for it.
+CONFIG_ESP_CONSOLE_SECONDARY_NONE=y
+CONFIG_USJ_ENABLE_USB_SERIAL_JTAG=n
+# Its octal PSRAM hangs at the first access (9.2.2); the quad kind works.
+CONFIG_SPIRAM_MODE_QUAD=y
+# It runs as fast as the computer lets it.
+CONFIG_ESP_TASK_WDT_EN=n
+CONFIG_ESP_INT_WDT=n
+# Its crypto hardware doesn't read PSRAM and never finishes.
+CONFIG_MBEDTLS_HARDWARE_AES=n
+CONFIG_MBEDTLS_HARDWARE_SHA=n
+# Matter goes over the emulator's Ethernet too.
+CONFIG_ENABLE_WIFI_STATION=n
+CONFIG_ENABLE_WIFI_TELEMETRY=n
+CONFIG_ENABLE_ETHERNET_TELEMETRY=y
+CONFIG_WIFI_NETWORK_COMMISSIONING_DRIVER=n
+CONFIG_ETHERNET_NETWORK_COMMISSIONING_DRIVER=y

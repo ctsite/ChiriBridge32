@@ -1,0 +1,14 @@
+{
+  "en": {
+    "floors": ["Ground floor", "Upstairs"],
+    "rooms": [["Living room", "Kitchen", "Dining room", "Hallway", "Bedroom", "Bathroom", "Study"], ["Bedroom", "Kids' room", "Landing", "Bathroom", "Guest room"]],
+    "robots": ["Downstairs", "Upstairs", "Office"],
+    "routines": ["After dinner", "Vacuum everywhere", "Before guests come"]
+  },
+  "zh-Hant": {
+    "floors": ["一樓", "二樓"],
+    "rooms": [["客廳", "廚房", "餐廳", "走道", "主臥室", "浴室", "書房"], ["臥室", "小孩房", "走道", "浴室", "客房"]],
+    "robots": ["一樓", "二樓", "工作室"],
+    "routines": ["晚餐後", "全部掃一遍", "客人來之前"]
+  }
+}

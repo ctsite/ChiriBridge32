@@ -1,0 +1,670 @@
+{
+  "en": {
+    "skip": "Skip to content",
+    "nav_install": "Install",
+    "nav_docs": "Docs",
+    "nav_repo": "{repo} on GitHub",
+    "title": "ChiriBridge32: a bridge for Roborock robot vacuums",
+    "desc": "A small ESP32-S3 board that gives your Roborock vacuums a page of their own: live map, room cleaning and live video, plus Apple Home, Matter and Home Assistant.",
+    "og_alt": "A floor plan with a robot vacuum taking the dust off room by room, and the words \"A home page for your Roborock vacuum\".",
+    "h1": "A home page for your Roborock vacuum",
+    "lede": "ChiriBridge32 is a small ESP32-S3 board. Plug it in and join your Wi-Fi, and any phone or computer at home can watch the live map, pick rooms to clean and look through the robot's camera. It can join Apple Home, too.",
+    "cta": "Install it on a board",
+    "cta_demo": "Try the demo",
+    "cta_note": "You need an ESP32-S3 board and a USB cable.",
+    "plan_label": "A floor plan to try",
+    "plan_hint": "Tap rooms. The robot cleans them in the order you tap.",
+    "plan_go": "Clean the {room}",
+    "plan_on": "Cleaning the {room}",
+    "plan_way": "On its way to the {room}",
+    "plan_back": "Done. Going back to the dock",
+    "rooms": [
+      "living room",
+      "kitchen",
+      "bathroom",
+      "kids' room",
+      "bedroom",
+      "study"
+    ],
+    "map_h": "See where it is, and send it where you want",
+    "map_p": "While the robot cleans, the map keeps up: where it has been, which room it is in, where the dock and the no-go zones are. What you want done, you say on the map.",
+    "map_l": [
+      [
+        "Pick rooms",
+        "Tap them on the map or in the list. The robot takes them in that order, one to three passes each."
+      ],
+      [
+        "Draw zones",
+        "Drag up to five boxes on the map, and only those are cleaned."
+      ],
+      [
+        "Send it somewhere",
+        "Tap a spot and it drives there. Or steer it yourself with the arrows."
+      ]
+    ],
+    "map_alt": "The bridge's page while a robot cleans: rooms, the path it took and where it is now.",
+    "cam_h": "Look around through its eyes",
+    "cam_p": "With a robot that has a camera, watch and listen on the page, and drive it around while you do. Nothing connects until you press the button, and leaving the page ends it. The pattern is the one from the Roborock app, where remote viewing has to be turned on first.",
+    "more_h": "Most of what you use every day",
+    "more_p": "Each robot's page shows only what that robot can do.",
+    "more_l": [
+      [
+        "Cleaning mode",
+        "Vacuum, mop or both, with suction, water and route, also halfway through a clean. Every room can have its own."
+      ],
+      [
+        "Dock",
+        "Empty the dustbin, wash or dry the mop now, and set how often and how thoroughly."
+      ],
+      [
+        "Schedules and routines",
+        "Add, change and switch off schedules. Routines made in the Roborock app run with one tap."
+      ],
+      [
+        "Maintenance",
+        "How long brushes, filter and sensors will last, and a reset once you have changed one."
+      ],
+      [
+        "History",
+        "How much each clean covered, how long it took, how it ended, and its map."
+      ],
+      [
+        "Robot settings",
+        "Do not disturb, volume, child lock, what to do about carpets, and maps for several floors."
+      ]
+    ],
+    "more_alt": "The bridge's page: the lower half of a robot's page with dock, maintenance, schedules and history.",
+    "demo_h": "Try it before you install it",
+    "demo_p": "This is the page a bridge serves, with a made-up home and two made-up robots behind it. All of it runs in your browser, so press whatever you like.",
+    "demo_l": [
+      [
+        "Clean two rooms",
+        "Open {r1}, tap two rooms on the map and start. The robot drives out, does one after the other, and goes back to its dock to empty and wash."
+      ],
+      [
+        "Step in halfway",
+        "{r2} is already at work. Pause it, give it more suction, or send it home."
+      ],
+      [
+        "Do without HomeKit",
+        "Under Settings, choose Off in {plat}. The made-up bridge restarts, and the page alone goes on commanding the robots."
+      ]
+    ],
+    "demo_note": "Robots are ten times as fast here as at home. Live video, signing in and firmware are left out. The page is the newest one, so it may have something the current version lacks.",
+    "demo_open": "Open the demo",
+    "demo_reset": "Start over",
+    "demo_frame": "Demo: a bridge's page with a made-up home",
+    "demo_bar": "A demo. It all stays in your browser.",
+    "demo_back": "Back to the website",
+    "demo_no": "The demo leaves this out.",
+    "demo_ssid": "Home Wi-Fi",
+    "demo_shared": "Neighbour's helper",
+    "demo_washer": "Floor washer",
+    "home_h": "Two ways into Apple Home",
+    "home_p": "Choose one during setup, or neither: the page does everything by itself. You can change it later.",
+    "home_cols": [
+      "Matter",
+      "HomeKit"
+    ],
+    "home_rows": [
+      [
+        "In Apple Home it is",
+        "A real robot vacuum",
+        "A fan, with the switches and sensors you pick"
+      ],
+      [
+        "How many robots",
+        "One",
+        "Up to six"
+      ],
+      [
+        "What you can do",
+        "Start, pause, send home, choose mode and rooms",
+        "Start, send home, set suction; add rooms, routines, emptying and finding the robot"
+      ],
+      [
+        "Good for",
+        "Homes with one robot, or one you use most",
+        "Several robots, or automations with sensors"
+      ],
+      [
+        "Other apps",
+        "Google Home, Home Assistant and others with Matter",
+        "Apple devices only"
+      ]
+    ],
+    "home_mqtt": "MQTT works alongside either: Home Assistant finds every robot by itself, with rooms, suction, battery and parts.",
+    "where_h": "What stays at home and what goes through the cloud",
+    "where_l": [
+      [
+        "State and commands",
+        "Straight to the robot over your own Wi-Fi. Only when that fails does the bridge go through Roborock's cloud, and the page says so."
+      ],
+      [
+        "Maps",
+        "The robot gives its map to Roborock's cloud only, and the bridge fetches it from there. While the Roborock app has the map open, the page may stay on the last one."
+      ],
+      [
+        "Live video",
+        "Straight from the robot to your browser, or through Roborock's server when the two can't reach each other. The bridge only makes the introduction and never sees the picture."
+      ],
+      [
+        "Your Roborock account",
+        "Signing in gets the robots' keys. The password isn't kept, and the keys stay on the board."
+      ],
+      [
+        "Everything else",
+        "A look on this website for new firmware once a day, and the time from an internet time server. No usage statistics."
+      ]
+    ],
+    "fit_h": "Which robots work",
+    "fit_p": "Robot vacuums that use the Roborock app and version 1.0 of its protocol, which most models do. After you sign in, the list says for each robot on your account whether it works.",
+    "fit_no": "The Q7 and Q10 series of 2025, such as the Q7 M5, speak another protocol. Like wet and dry cleaners and washing machines, they aren't supported in this version. The earlier Q7 and Q7 Max are.",
+    "fit_beta": "It has been tried with two real robots, one of them a Qrevo MaxV. Other models may differ in what they can do. The Roborock app keeps working alongside it.",
+    "need_h": "What you need",
+    "need_l": [
+      [
+        "Board",
+        "An ESP32-S3 with at least 8 MB of flash and 8 MB of PSRAM. The module says `N8R8` or `N16R8`."
+      ],
+      [
+        "Computer",
+        "With Chrome or Edge, and a USB cable that carries data."
+      ],
+      [
+        "Wi-Fi",
+        "2.4 GHz, on the same network as the robot."
+      ],
+      [
+        "Roborock account",
+        "The one you use in the Roborock app."
+      ]
+    ],
+    "docs_h": "Documentation",
+    "docs_p": "It is all in the repository on GitHub.",
+    "docs": [
+      [
+        "[First-time setup](docs/setup-flow.md)",
+        "Every screen, from the hotspot to pairing."
+      ],
+      [
+        "[HomeKit](docs/homekit.md), [Matter](docs/matter.md) and [MQTT](docs/mqtt.md)",
+        "What each one shows, and how to set it up."
+      ],
+      [
+        "[Firmware](docs/firmware-update.md)",
+        "The installer, the Stable and Beta channels, signatures, and what happens when an update fails."
+      ],
+      [
+        "[Your own build](docs/custom-builds.md)",
+        "Languages, an update server of your own, and how to install what you built."
+      ],
+      [
+        "[For developers](docs/README.md)",
+        "The Roborock protocol as it was found, the HTTP API, and a whole home to test without a robot."
+      ]
+    ],
+    "family_h": "Other devices at home?",
+    "family_p": "ChiriBridge32 has three sister projects by the same author, free and open source like this one.",
+    "family": [
+      [
+        "KazeBridge32",
+        "Air conditioners and fans in HomeKit or Matter",
+        "Firmware for compatible Daikin, Mitsubishi, Panasonic and Hitachi air conditioners, Airzone controllers and Dyson fans. Their own app and remote go on working. It needs an ESP32 of its own.",
+        "https://kazebridge32.ctsite.cc/",
+        "Visit the KazeBridge32 site"
+      ],
+      [
+        "NamiBridge32",
+        "Your whole Zigbee home on one small bridge",
+        "Firmware for the Sonoff Zigbee Bridge Pro and other ESP32 Zigbee gateways. Devices and the triggers between them live on the bridge, with a web page and MQTT, but no HomeKit or Matter.",
+        "https://namibridge32.ctsite.cc/",
+        "Visit the NamiBridge32 site"
+      ],
+      [
+        "ZigRouter",
+        "For Zigbee devices that keep dropping off",
+        "Firmware that turns a Sonoff ZBBridge into a Zigbee router, which passes messages on for the devices around it. It is for the ZBBridge with an ESP8266, not the Pro. Your coordinator stays.",
+        "https://zigrouter.ctsite.cc/",
+        "Visit the ZigRouter site"
+      ]
+    ],
+    "family_line": "Other devices at home? The same author also makes [KazeBridge32]({kazebridge32}), which adds air conditioners and Dyson fans to HomeKit or Matter, [NamiBridge32]({namibridge32}), which lets a Sonoff Zigbee Bridge Pro run your Zigbee devices with no server, and [ZigRouter]({zigrouter}), which turns the ZBBridge with an ESP8266 into a Zigbee router.",
+    "support_h": "Support ChiriBridge32",
+    "support_p": "ChiriBridge32 is free and open source. Your support helps test more robots and keep the firmware going.",
+    "support_boba": "Buy me a boba",
+    "support_paypal": "Tip with PayPal",
+    "support_note": "You can pay for a boba by card, without a PayPal account.",
+    "foot_made": "ChiriBridge32 is free software, released under the GNU General Public License, version 3 or later.",
+    "foot_links": [
+      "Source code",
+      "Releases",
+      "Report a problem",
+      "Licence"
+    ],
+    "foot": [
+      "This project has nothing to do with Roborock or Apple. Roborock is a trademark of Beijing Roborock Technology."
+    ],
+    "inst_title": "Install ChiriBridge32 from your browser",
+    "inst_desc": "Write ChiriBridge32 to an ESP32-S3 board over USB from your browser, then set up its Wi-Fi.",
+    "inst_h1": "Install ChiriBridge32",
+    "inst_lede": "Connect the board to this computer with a USB cable, press Connect and pick the board. Everything happens on this page.",
+    "connect": "Connect",
+    "inst_version": "Installs version {version}.",
+    "inst_notes": "What's new",
+    "inst_beta": "This is a beta. The first stable version is still to come.",
+    "inst_none": "There is no version to install yet.",
+    "unsupported": "This browser can't reach USB devices. Use Chrome or Edge on a computer, or esptool below.",
+    "not_allowed": "Browsers let only `https://` pages reach USB devices. Open this page over `https://`.",
+    "ewt_missing": "The installer didn't load. Reload this page, or use esptool below.",
+    "noscript": "The installer needs JavaScript. Turn it on and reload, or use esptool below.",
+    "before_h": "Before you start",
+    "before_l": [
+      [
+        "Board",
+        "An ESP32-S3 with at least 8 MB of flash and 8 MB of PSRAM (`N8R8`, `N16R8`). Not an ESP32, C3 or C6, nor an S3 with no PSRAM or only 2 MB."
+      ],
+      [
+        "Browser",
+        "Chrome or Edge on a computer. Not Safari, an iPhone or an iPad."
+      ],
+      [
+        "USB cable",
+        "One that carries data. Many only charge. If the board has two USB ports, either will do."
+      ]
+    ],
+    "steps_h": "What the installer asks",
+    "steps_p": "It goes in this order.",
+    "steps": [
+      [
+        "Pick the port",
+        "Press Connect and pick the board. Its name usually has `USB JTAG/serial`, `CH343` or `CP2102` in it."
+      ],
+      [
+        "Press `Install ChiriBridge32`",
+        "This replaces the firmware on the board, so make sure it's the right one."
+      ],
+      [
+        "Decide about erasing",
+        "Tick `Erase device` for a first install. Leave it empty to keep your settings. Then press `Next`."
+      ],
+      [
+        "Press `Install` and wait about 2 minutes",
+        "Leave the cable in and stay on this tab."
+      ],
+      [
+        "Set up Wi-Fi",
+        "Pick your 2.4 GHz network and type its password. Then `Visit Device` opens the bridge's page."
+      ]
+    ],
+    "after_h": "After installing",
+    "after_l": [
+      [
+        "Finish on the bridge's page",
+        "Set an admin password, sign in to your Roborock account, tick your robots and choose HomeKit, Matter or neither. The page takes you through it."
+      ],
+      [
+        "It didn't ask for Wi-Fi, or you closed it",
+        "Join the hotspot `ChiriBridge32-XXXX` with your phone and pick your network on the page that opens."
+      ],
+      [
+        "Later updates",
+        "The bridge's page tells you about a new version and installs it with one tap, without USB."
+      ]
+    ],
+    "usb_h": "If the board doesn't connect",
+    "usb_l": [
+      [
+        "It isn't in the list",
+        "Try another USB cable or port, then press Connect again."
+      ],
+      [
+        "Still not there",
+        "If the board has a USB serial chip, install its driver: [CH343 (WCH)](https://www.wch-ic.com/downloads/CH343SER_ZIP.html) or [CP210x (Silicon Labs)](https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers)."
+      ],
+      [
+        "Connecting fails",
+        "Hold `BOOT` on the board, press `RST`, let go of `BOOT`, then press Connect again. Close other programs that use the port."
+      ]
+    ],
+    "esptool_h": "Install with esptool",
+    "esptool_p": "Where the browser can't do it, write the firmware from a terminal with [esptool](https://docs.espressif.com/projects/esptool/) 5 or later (`pip install esptool`). Download the files and run the command in the same folder.",
+    "esptool_factory": "For a first install, which erases all settings:",
+    "esptool_parts": "To keep the settings:",
+    "inst_foot": "The installer is [ESP Web Tools](https://github.com/esphome/esp-web-tools) {ewt}, under the [Apache-2.0 licence]({license})."
+  },
+  "zh-Hant": {
+    "skip": "跳到內容",
+    "nav_install": "安裝",
+    "nav_docs": "文件",
+    "nav_repo": "GitHub 上的 {repo}",
+    "title": "ChiriBridge32｜石頭掃地機器人的橋接器",
+    "desc": "一片 ESP32-S3 小板子，讓石頭掃地機器人有自己的網頁：即時地圖、選房間清掃、即時影像，也能加進 Apple「家庭」、Matter 和 Home Assistant。",
+    "og_alt": "一張平面圖，掃地機器人正一間一間把灰塵掃掉，旁邊寫著「給石頭掃地機器人一個家裡的網頁」。",
+    "h1": "給石頭掃地機器人一個家裡的網頁",
+    "lede": "ChiriBridge32 是一片 ESP32-S3 小板子。插上電、連上 Wi-Fi，手機和電腦就能看即時地圖、選房間清掃、看機器人的攝影機，也能把它加進 Apple「家庭」。",
+    "cta": "安裝到開發板",
+    "cta_demo": "線上試用",
+    "cta_note": "需要一片 ESP32-S3 開發板和一條 USB 線。",
+    "plan_label": "示範用的平面圖",
+    "plan_hint": "點房間，機器人會照你點的順序去掃。",
+    "plan_go": "掃{room}",
+    "plan_on": "正在掃{room}",
+    "plan_way": "去{room}的路上",
+    "plan_back": "掃好了，回基座",
+    "rooms": [
+      "客廳",
+      "廚房",
+      "浴室",
+      "兒童房",
+      "臥室",
+      "書房"
+    ],
+    "map_h": "看得到它在哪裡，也叫得動它",
+    "map_p": "清掃時，地圖會一直跟著更新：掃過哪些地方、現在在哪一間、基座和禁區在哪裡。要它做什麼，直接在地圖上說。",
+    "map_l": [
+      [
+        "選房間",
+        "點地圖或清單上的房間，它照你點的順序掃，每間可以掃一到三遍。"
+      ],
+      [
+        "框範圍",
+        "在地圖上拉出最多五個框，只掃框裡面。"
+      ],
+      [
+        "叫它過去",
+        "點一個位置，它就開過去。也可以用方向鍵自己開。"
+      ]
+    ],
+    "map_alt": "設定頁的畫面：機器人正在清掃，地圖上有房間、走過的路徑和機器人的位置。",
+    "cam_h": "從它的角度看家裡",
+    "cam_p": "有攝影機的機型，可以在網頁上看即時畫面、聽聲音，一邊看一邊用方向鍵移動它。按下按鈕才會連線，離開頁面就停。密碼用石頭 App 裡設好的圖案，也要先在那裡打開遠端查看。",
+    "more_h": "平常要用的，大多都在",
+    "more_p": "機器人做得到的才會出現在它的頁面上。",
+    "more_l": [
+      [
+        "清掃方式",
+        "掃、拖、邊掃邊拖，吸力、水量和拖地路線都能調，清掃到一半也能改。每個房間可以各有一套。"
+      ],
+      [
+        "基座",
+        "馬上集塵、洗拖布、烘拖布，調整多久做一次、要多用力。"
+      ],
+      [
+        "排程和情境",
+        "在網頁上新增、修改、關掉排程。石頭 App 裡建好的情境，按一下就執行。"
+      ],
+      [
+        "保養",
+        "主刷、邊刷、濾網和感測器還能用多久，換過之後歸零。"
+      ],
+      [
+        "紀錄",
+        "每次掃了多大、多久、怎麼結束的，還有那一次的地圖。"
+      ],
+      [
+        "機器人設定",
+        "勿擾時段、音量、兒童安全鎖、地毯怎麼處理、多張樓層地圖。"
+      ]
+    ],
+    "more_alt": "設定頁的畫面：機器人頁面下半部，有基座、保養、排程和清掃紀錄。",
+    "demo_h": "先試用，再決定要不要裝",
+    "demo_p": "這就是橋接器的網頁，後面接的是一個虛構的家和兩台虛構的機器人。全部都在你的瀏覽器裡執行，可以放心亂按。",
+    "demo_l": [
+      [
+        "掃兩個房間",
+        "打開「{r1}」，在地圖上點兩個房間再開始。機器人會開出去一間一間掃，掃完回基座集塵、洗拖布。"
+      ],
+      [
+        "半路改主意",
+        "「{r2}」已經在掃了。可以暫停、把吸力調大，或叫它回基座。"
+      ],
+      [
+        "不用 HomeKit",
+        "在「設定」的「{plat}」選「關」。虛構的橋接器會重新開機，之後只靠網頁也照樣能指揮機器人。"
+      ]
+    ],
+    "demo_note": "這裡的機器人動作是平常的十倍快。即時影像、登入帳號和韌體更新沒有放進來。用的是最新的網頁，可能會有目前版本還沒有的功能。",
+    "demo_open": "打開試用版",
+    "demo_reset": "重新開始",
+    "demo_frame": "試用版：橋接器的網頁，裡面是一個虛構的家",
+    "demo_bar": "這是試用版，操作都只留在瀏覽器裡。",
+    "demo_back": "回到網站",
+    "demo_no": "試用版不提供這項功能。",
+    "demo_ssid": "我家的 Wi-Fi",
+    "demo_shared": "鄰居的機器人",
+    "demo_washer": "洗地機",
+    "home_h": "加進 Apple「家庭」，有兩種方式",
+    "home_p": "設定時選一種，也可以都不開，只用網頁。之後隨時可以換。",
+    "home_cols": [
+      "Matter",
+      "HomeKit"
+    ],
+    "home_rows": [
+      [
+        "在「家庭」裡是",
+        "真正的掃地機器人",
+        "一台風扇，加上你選的開關和感測器"
+      ],
+      [
+        "可以有幾台",
+        "一台",
+        "最多六台"
+      ],
+      [
+        "可以做",
+        "開始、暫停、回充、選清掃方式、選房間",
+        "開始、回充、調吸力；可以加上每個房間、情境、集塵、尋找機器人"
+      ],
+      [
+        "適合",
+        "家裡只有一台，或主要用其中一台",
+        "有好幾台，或想用感測器做自動化"
+      ],
+      [
+        "其他 App",
+        "Google Home、Home Assistant 等支援 Matter 的 App",
+        "只有 Apple 裝置"
+      ]
+    ],
+    "home_mqtt": "另外也支援 MQTT：Home Assistant 會自己找到每一台機器人，選房間、調吸力、看電量和耗材都可以。",
+    "where_h": "哪些留在家裡，哪些經過雲端",
+    "where_l": [
+      [
+        "狀態和命令",
+        "在家裡的 Wi-Fi 上直接和機器人說話。連不到時才改走石頭的雲端，頁面會寫出來。"
+      ],
+      [
+        "地圖",
+        "機器人只把地圖交給石頭的雲端，橋接器從那裡取回來。石頭 App 開著地圖時，這裡可能會停在上一張。"
+      ],
+      [
+        "即時影像",
+        "從機器人直接傳到你的瀏覽器，兩邊連不到時才經過石頭的伺服器。橋接器只幫忙接上線，看不到畫面。"
+      ],
+      [
+        "石頭帳號",
+        "登入是為了取得機器人的金鑰。密碼不會存下來，金鑰只存在板子上。"
+      ],
+      [
+        "其他",
+        "每天到這個網站查一次有沒有新版韌體，並向網路時間伺服器對時。沒有使用統計。"
+      ]
+    ],
+    "fit_h": "哪些機器人可以用",
+    "fit_p": "用石頭 App、通訊協定是 1.0 的掃地機器人，大多數機型都是。登入之後，清單會寫出帳號裡每一台能不能用。",
+    "fit_no": "2025 年推出的 Q7、Q10 系列（例如 Q7 M5）用的是另一種協定，和洗地機、洗衣機一樣，這一版還不支援。較早的 Q7、Q7 Max 可以用。",
+    "fit_beta": "已經用兩款真的石頭掃地機器人測過，其中一款是 Qrevo MaxV。其他機型能用的功能可能不同。遇到問題時，石頭 App 照常可用。",
+    "need_h": "準備這些就能開始",
+    "need_l": [
+      [
+        "開發板",
+        "ESP32-S3，8 MB 以上的快閃記憶體和 8 MB PSRAM。模組上會寫 `N8R8` 或 `N16R8`。"
+      ],
+      [
+        "電腦",
+        "裝有 Chrome 或 Edge，加上一條能傳資料的 USB 線。"
+      ],
+      [
+        "Wi-Fi",
+        "2.4 GHz，和機器人在同一個網路。"
+      ],
+      [
+        "石頭帳號",
+        "就是石頭 App 用的那一個。"
+      ]
+    ],
+    "docs_h": "文件",
+    "docs_p": "都在 GitHub 上的專案裡，目前只有英文版。",
+    "docs": [
+      [
+        "[初次設定](docs/setup-flow.md)",
+        "從熱點到配對的每個畫面。"
+      ],
+      [
+        "[HomeKit](docs/homekit.md)、[Matter](docs/matter.md) 和 [MQTT](docs/mqtt.md)",
+        "各自會出現哪些東西，以及怎麼設定。"
+      ],
+      [
+        "[韌體](docs/firmware-update.md)",
+        "安裝程式、穩定版和測試版、簽章，以及更新失敗時會怎麼樣。"
+      ],
+      [
+        "[自己編譯](docs/custom-builds.md)",
+        "語言、自己的更新伺服器，以及怎麼安裝自己編譯的版本。"
+      ],
+      [
+        "[給開發者](docs/README.md)",
+        "整理出來的石頭通訊協定、HTTP API，以及不用機器人就能測試的模擬環境。"
+      ]
+    ],
+    "family_h": "家裡還有別的裝置？",
+    "family_p": "ChiriBridge32 還有三個姊妹專案，出自同一位作者，同樣免費、開源。",
+    "family": [
+      [
+        "KazeBridge32",
+        "讓冷氣和風扇加入 HomeKit 或 Matter",
+        "給相容的大金、三菱電機、三菱重工、Panasonic 和日立冷氣、Airzone 控制器，以及 Dyson 風扇用的韌體。原廠 App 和遙控器照常使用。要另外準備一片 ESP32。",
+        "https://kazebridge32.ctsite.cc/zh-TW/",
+        "前往 KazeBridge32 網站"
+      ],
+      [
+        "NamiBridge32",
+        "整個家的 Zigbee，交給一台小橋接器",
+        "給 Sonoff Zigbee Bridge Pro 等 ESP32 Zigbee 閘道器用的韌體。裝置和它們之間的觸發都在橋接器上執行，有自己的網頁，也能接 MQTT；不提供 HomeKit 或 Matter。",
+        "https://namibridge32.ctsite.cc/zh-TW/",
+        "前往 NamiBridge32 網站"
+      ],
+      [
+        "ZigRouter",
+        "給常斷線的 Zigbee 裝置",
+        "把 Sonoff ZBBridge 變成 Zigbee 路由器的韌體，替附近的裝置轉送訊號。要裝在採用 ESP8266 的 ZBBridge 上，Pro 不能裝；你的協調器不用更換。",
+        "https://zigrouter.ctsite.cc/zh-TW/",
+        "前往 ZigRouter 網站"
+      ]
+    ],
+    "family_line": "家裡還有別的裝置？同一位作者還有 [KazeBridge32]({kazebridge32})，讓冷氣和 Dyson 風扇加入 HomeKit 或 Matter；[NamiBridge32]({namibridge32})，讓 Sonoff Zigbee Bridge Pro 不靠伺服器就能管理 Zigbee 裝置；以及 [ZigRouter]({zigrouter})，把採用 ESP8266 的 ZBBridge 變成 Zigbee 路由器。",
+    "support_h": "支持 ChiriBridge32",
+    "support_p": "ChiriBridge32 是免費的開源專案，你的支持能幫助測試更多機型、持續維護韌體。",
+    "support_boba": "請我喝珍奶",
+    "support_paypal": "用 PayPal 贊助",
+    "support_note": "珍奶贊助可直接刷卡，不需要 PayPal 帳號。",
+    "foot_made": "ChiriBridge32 是自由軟體，以 GNU 通用公共授權條款第 3 版或更新版本釋出。",
+    "foot_links": [
+      "原始碼",
+      "版本發布",
+      "回報問題",
+      "授權條款"
+    ],
+    "foot": [
+      "本專案與石頭科技、Apple 無關。Roborock 是石頭科技的商標。"
+    ],
+    "inst_title": "安裝 ChiriBridge32｜用瀏覽器寫入 ESP32-S3",
+    "inst_desc": "用瀏覽器透過 USB 把 ChiriBridge32 寫入 ESP32-S3 開發板，再設定 Wi-Fi。",
+    "inst_h1": "安裝 ChiriBridge32",
+    "inst_lede": "用 USB 線把開發板接上電腦，按「連線」，再選板子。整個過程都在這一頁完成。",
+    "connect": "連線",
+    "inst_version": "會安裝 {version} 版。",
+    "inst_notes": "版本說明",
+    "inst_beta": "這是測試版，第一個穩定版還沒推出。",
+    "inst_none": "還沒有可以安裝的版本。",
+    "unsupported": "這個瀏覽器不能存取 USB 裝置。請改用電腦上的 Chrome 或 Edge，或用下方的 esptool。",
+    "not_allowed": "瀏覽器只允許 `https://` 的網頁存取 USB 裝置。請改用 `https://` 開啟這一頁。",
+    "ewt_missing": "安裝程式沒有載入。請重新整理這一頁，或用下方的 esptool。",
+    "noscript": "安裝程式需要 JavaScript。請開啟後重新整理，或用下方的 esptool。",
+    "before_h": "開始之前",
+    "before_l": [
+      [
+        "開發板",
+        "ESP32-S3，8 MB 以上的快閃記憶體和 8 MB PSRAM（`N8R8`、`N16R8`）。ESP32、C3、C6 不能用；沒有 PSRAM 或只有 2 MB 的 S3 也不行。"
+      ],
+      [
+        "瀏覽器",
+        "電腦上的 Chrome 或 Edge。Safari、iPhone 和 iPad 不行。"
+      ],
+      [
+        "USB 線",
+        "能傳輸資料的線，很多線只能充電。板子有兩個 USB 孔時，哪一個都可以。"
+      ]
+    ],
+    "steps_h": "安裝視窗的步驟",
+    "steps_p": "安裝視窗只有英文，順序如下。",
+    "steps": [
+      [
+        "選連接埠",
+        "按「連線」後選開發板，名稱通常有 `USB JTAG/serial`、`CH343` 或 `CP2102`。"
+      ],
+      [
+        "按 `Install ChiriBridge32`",
+        "板子上原本的韌體會被換掉，確認接的是要安裝的那一片。"
+      ],
+      [
+        "決定要不要抹除",
+        "第一次安裝勾選 `Erase device`。要保留設定就不要勾。再按 `Next`。"
+      ],
+      [
+        "按 `Install`，等 2 分鐘左右",
+        "這段時間不要拔線，也不要切到別的分頁。"
+      ],
+      [
+        "設定 Wi-Fi",
+        "選家裡的 2.4 GHz 網路、輸入密碼，再按 `Visit Device` 打開設定頁。"
+      ]
+    ],
+    "after_h": "裝好之後",
+    "after_l": [
+      [
+        "在設定頁完成設定",
+        "設一組管理密碼，登入石頭帳號，勾選機器人，再選 HomeKit、Matter 或都不開。頁面會一步一步帶你做。"
+      ],
+      [
+        "沒有問 Wi-Fi，或不小心關掉了",
+        "用手機連上熱點 `ChiriBridge32-XXXX`，在打開的頁面選家裡的網路。"
+      ],
+      [
+        "以後的更新",
+        "有新版時設定頁會提示，按一下就能更新，不用再接 USB。"
+      ]
+    ],
+    "usb_h": "連不上開發板",
+    "usb_l": [
+      [
+        "清單裡沒有板子",
+        "換一條 USB 線，或換一個 USB 孔，再按一次「連線」。"
+      ],
+      [
+        "還是沒有",
+        "板子上如果是 USB 序列埠晶片，要裝它的驅動程式：[CH343（WCH）](https://www.wch-ic.com/downloads/CH343SER_ZIP.html) 或 [CP210x（Silicon Labs）](https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers)。"
+      ],
+      [
+        "選了卻連線失敗",
+        "按住板子上的 `BOOT`，按一下 `RST` 再放開 `BOOT`，然後重新按「連線」。也要關掉其他正在使用連接埠的程式。"
+      ]
+    ],
+    "esptool_h": "用 esptool 安裝",
+    "esptool_p": "不能用瀏覽器安裝時，在終端機用 [esptool](https://docs.espressif.com/projects/esptool/) 5 版以上（`pip install esptool`）寫入。下載檔案後，在同一個資料夾執行指令。",
+    "esptool_factory": "第一次安裝，會清掉所有設定：",
+    "esptool_parts": "保留設定：",
+    "inst_foot": "安裝程式是 [ESP Web Tools](https://github.com/esphome/esp-web-tools) {ewt}，以 [Apache-2.0]({license}) 授權。"
+  }
+}

@@ -1,0 +1,55 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Host tests for the code that needs no hardware: protocol parsing and
+# encoding, settings documents.
+#
+#   make -C test/host            build and run every test
+#   make -C test/host test_crypto run one
+#
+# Each <area>.mk next to this file adds its tests:
+#   TESTS += test_foo
+#   test_foo_SRCS := test_foo.c ../../components/.../foo.c
+
+CC ?= cc
+ROOT := ../..
+CHB_SDK_DIR ?= $(HOME)/esp
+CHB_IDF_VERSION := $(shell sed -n 's/^CHB_IDF_VERSION="\(.*\)"/\1/p' $(ROOT)/tools/sdk_versions.sh)
+IDF_PATH ?= $(CHB_SDK_DIR)/esp-idf-$(CHB_IDF_VERSION)
+# cJSON comes from the component manager (espressif/cjson) since ESP-IDF 6,
+# so a firmware build fetches it; CI passes a copy of its own.
+CJSON_DIR ?= $(ROOT)/managed_components/espressif__cjson/cJSON
+BUILD := $(CURDIR)/build
+
+# ESP-IDF's AES (TF-PSA-Crypto's), for the tests that need chb_aes_cbc.
+TFPSA := $(IDF_PATH)/components/mbedtls/mbedtls/tf-psa-crypto
+CRYPTO_AES_SRCS := common/chb_crypto_host_aes.c $(TFPSA)/platform/platform_util.c \
+                   $(addprefix $(TFPSA)/drivers/builtin/src/,aes.c aesce.c aesni.c)
+CRYPTO_AES_CFLAGS := -I$(TFPSA)/include -I$(TFPSA)/drivers/builtin/include -I$(TFPSA)/drivers/builtin/src -I$(TFPSA)/core
+
+CFLAGS := -std=gnu11 -Wall -Wextra -Wno-unused-parameter -Wno-deprecated-declarations -g -O0 \
+          -fsanitize=address,undefined -fno-omit-frame-pointer \
+          -DCHB_HOST_TEST=1 \
+          -I$(ROOT)/components/chb_base/include -I$(CJSON_DIR) -Istub -Icommon
+
+COMMON_SRCS := common/check.c $(CJSON_DIR)/cJSON.c $(ROOT)/components/chb_base/src/chb_crypto_util.c \
+               common/chb_crypto_host.c
+
+TESTS :=
+.DEFAULT_GOAL := all
+include $(sort $(wildcard *.mk))
+
+.PHONY: all clean $(TESTS)
+all: $(addprefix $(BUILD)/,$(TESTS))
+	@set -e; for t in $^; do echo "== $$t"; (cd $(ROOT)/test && $$t); done
+
+define TEST_template
+$(BUILD)/$(1): $$($(1)_SRCS) $(COMMON_SRCS) $(wildcard common/*.h stub/*.h)
+	@mkdir -p $(BUILD)
+	$(CC) $(CFLAGS) $$($(1)_CFLAGS) -o $$@ $$(filter %.c,$$^) -lm
+$(1): $(BUILD)/$(1)
+	cd $(ROOT)/test && $(BUILD)/$(1)
+endef
+$(foreach t,$(TESTS),$(eval $(call TEST_template,$(t))))
+
+clean:
+	$(RM) -r $(BUILD)
