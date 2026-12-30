@@ -114,7 +114,7 @@ Methods that delete maps, reset the robot, or touch its Wi-Fi or passwords are `
 | `Progress` | percent, on robots that report it |
 | `Room`, `RoomName` | the room it is cleaning, when that is known, such as while it cleans a single one |
 | `Map` | the number of the map in use, from 0 |
-| `Parts` | percent of its life left for each part the robot counts: `main_brush`, `side_brush`, `filter`, `sensors` (until they want cleaning), `strainer`, `dock_brush`, `dust_bag`, `roller` |
+| `Parts` | percent of its life left for each part the robot counts: `main_brush`, `side_brush`, `filter`, `sensors` (until they want cleaning), `strainer`, `dock_brush`, `roller`. How full the dust bag is, no robot measures: see `Tanks` |
 | `Tanks` | `ok`, or `check` when it is missing, empty or full: `clean_water`, `dirty_water`, `dust_bag`, `fluid` |
 | `Online` | whether the robot answers. While it doesn't, the rest is what it said last |
 | `Local` | whether the last answer came over the home network rather than through the cloud |

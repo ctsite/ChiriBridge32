@@ -420,6 +420,8 @@ static void test_discovery(void)
     has(HA("binary_sensor", "upstairs_tank_dirty"), "device_class", "\"problem\"");
     // Not reported so far: neither shown nor taken away.
     CHECK(!published(HA("sensor", "upstairs_side_brush")));
+    // What 0.3.0 made up is taken away.
+    CHECK_STR(published(HA("sensor", "upstairs_dust_bag")), "");
     CHECK(!published(HA("binary_sensor", "upstairs_tank_bag")));
     forget();
 

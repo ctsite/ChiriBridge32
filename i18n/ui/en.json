@@ -776,6 +776,7 @@
   "part.side": "Side brush",
   "partAskL": "The time left returns to 100% and the hours counted so far can’t be brought back. Reset only after replacing or cleaning it.",
   "partAskT": "Reset the {name}?",
+  "partBag": "Replace as needed",
   "partClean": "Due for cleaning",
   "partDone": "Reset the {name}",
   "partDue": "Due for replacement",

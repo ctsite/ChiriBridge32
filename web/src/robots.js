@@ -756,14 +756,16 @@ A.dockDo = function (v) {
 };
 
 // ---- Maintenance ----
-var PARTS = {main_brush: 'brush', side_brush: 'side', filter: 'filter', sensors: 'sensor', roller: 'mop', strainer: 'filter', dock_brush: 'brush', dust_bag: 'bag'};
+var PARTS = {main_brush: 'brush', side_brush: 'side', filter: 'filter', sensors: 'sensor', roller: 'mop', strainer: 'filter', dock_brush: 'brush'};
 // Hours a part lasts, and which are the dock's, counted in times used.
 var LIFE = {main_brush: 300, side_brush: 200, filter: 150, sensors: 30, roller: 300};
 // Their names among the strings.
 var PNAME = {main_brush: 'main', side_brush: 'side', filter: 'filter', sensors: 'sensor', roller: 'mop', strainer: 'dfilter', dock_brush: 'dbrush', dust_bag: 'bag'};
 var RESET = {main_brush: 'main_brush_work_time', side_brush: 'side_brush_work_time', filter: 'filter_work_time', sensors: 'sensor_dirty_time', roller: 'moproller_work_time',
-  strainer: 'strainer_work_times', dock_brush: 'cleaning_brush_work_times', dust_bag: 'dust_collection_work_times'};
-function dueParts(r) { return Object.keys(r.parts || {}).filter(function (k) { return PARTS[k] && r.parts[k] <= 5; }); }
+  strainer: 'strainer_work_times', dock_brush: 'cleaning_brush_work_times'};
+// Nothing counts how full the dust bag is. The dock tells once it wants a new one.
+function bagDue(r) { return !!r.tanks && r.tanks.bag === false; }
+function dueParts(r) { return Object.keys(r.parts || {}).filter(function (k) { return PARTS[k] && r.parts[k] <= 5; }).concat(bagDue(r) ? 'dust_bag' : []); }
 SUB.parts = function (r) {
   function one(k) {
     var n = r.parts[k], due = n <= 5, name = t('part.' + PNAME[k]), left = LIFE[k] ? T('partLeft', {t: t('u.h', {n: Math.round(LIFE[k] * n / 100)})}) : '';
@@ -772,8 +774,12 @@ SUB.parts = function (r) {
       '<span class="gau' + (due ? ' bad' : n <= 20 ? ' warn' : '') + '"><i style="width:' + Math.max(2, n) + '%"></i></span></span>' +
       '<button type="button" class="pill" data-a="partAsk" data-v="' + k + '" aria-label="' + T('partResetAria', {name: name}) + '"' + dis(grp(r) === 'off') + '>' + T('partReset') + '</button></div>';
   }
+  function bag() {
+    return '<div class="r" data-k="p-dust_bag"><span class="tile">' + ic('bag', 22) + '</span><span class="tx"><span class="nm"><span class="t1">' + T('part.bag') + '</span></span><span class="t2' +
+      (bagDue(r) ? ' warn' : '') + '">' + T(bagDue(r) ? 'partDue' : 'partBag') + '</span></span></div>';
+  }
   var l = Object.keys(PARTS).filter(function (k) { return r.parts && k in r.parts; }), a = l.filter(function (k) { return LIFE[k]; }), d = l.filter(function (k) { return !LIFE[k]; });
-  return head(t('partsT'), t('partsL')) + (l.length ? '' : '<p class="note">' + T('partsNone') + '</p>') + (a.length ? hd(t('partsRobotHd')) + card(a.map(one).join('')) : '') + (d.length ? hd(t('partsDockHd')) + card(d.map(one).join('')) : '');
+  return head(t('partsT'), t('partsL')) + (l.length ? '' : '<p class="note">' + T('partsNone') + '</p>') + (a.length ? hd(t('partsRobotHd')) + card(a.map(one).join('')) : '') + (d.length || can(r, 'dust') ? hd(t('partsDockHd')) + card(d.map(one).join('') + (can(r, 'dust') ? bag() : '')) : '');
 };
 A.partAsk = function (k) { ask(t('partAskT', {name: t('part.' + PNAME[k])}), t('partAskL'), t('partReset'), 'partGo', false, k); };
 A.partGo = function (k) {

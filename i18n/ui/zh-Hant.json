@@ -764,6 +764,7 @@
   "part.side": "邊刷",
   "partAskL": "剩餘時間會回到 100%，原本累計的時間無法還原。換了新的或清理過才重設。",
   "partAskT": "要重設{name}嗎？",
+  "partBag": "按需要更換",
   "partClean": "該清理了",
   "partDone": "已重設{name}",
   "partDue": "該更換了",

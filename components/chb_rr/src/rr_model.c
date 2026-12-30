@@ -440,7 +440,6 @@ static const rr_part_info_t PARTS[] = {
     [RR_PART_SENSORS] = {"sensors", "sensor_dirty_time", 30 * 3600, false},
     [RR_PART_STRAINER] = {"strainer", "strainer_work_times", 150, true},
     [RR_PART_DOCK_BRUSH] = {"dock_brush", "cleaning_brush_work_times", 300, true},
-    [RR_PART_DUST_BAG] = {"dust_bag", "dust_collection_work_times", 90, true},
     [RR_PART_ROLLER] = {"roller", "moproller_work_time", 300 * 3600, false},
 };
 

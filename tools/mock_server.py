@@ -242,7 +242,7 @@ SHOW_NEEDS = {"rooms", "dust", "wash", "dry"}  # only with the ability of that n
 PARTS = (("main_brush", "main_brush_work_time", 300 * 3600), ("side_brush", "side_brush_work_time", 200 * 3600),
          ("filter", "filter_work_time", 150 * 3600), ("sensors", "sensor_dirty_time", 30 * 3600),
          ("strainer", "strainer_work_times", 150), ("dock_brush", "cleaning_brush_work_times", 300),
-         ("dust_bag", "dust_collection_work_times", 90), ("roller", "moproller_work_time", 300 * 3600))
+         ("roller", "moproller_work_time", 300 * 3600))
 
 PHASES = {2: "idle", 3: "idle", 10: "paused", 6: "returning", 15: "returning", 26: "returning", 6310: "returning",
           22: "emptying", 23: "washing", 25: "washing", 202: "drying", 29: "mapping", 16: "going", 4: "driven",

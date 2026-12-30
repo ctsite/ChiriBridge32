@@ -243,7 +243,7 @@ A robot summary (in `/api/status` and the `vac` event):
 - `cleaning`: 0 not, 1 everywhere, 2 a zone, 3 rooms, 4 a spot.
 - `room`: the room being cleaned, for a clean of one room started here; the page finds others from the map.
 - `tanks`: whether each is all right, for those the robot reports (`clean`, `dirty`, `bag`, `fluid`).
-- `parts`: percent of life left.
+- `parts`: percent of life left. The dust bag has none, because no robot measures how full it is: `tanks.bag` says when the dock wants a new one.
 - `done_s`: seconds since the last clean seen from here ended.
 
 `GET /api/vacs/{id}` adds `serial`, `firmware`, `ip`, and:

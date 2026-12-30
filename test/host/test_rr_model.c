@@ -173,12 +173,15 @@ static void test_parts(void)
 {
     int left[RR_PARTS];
     cJSON *j = cJSON_Parse("[{\"main_brush_work_time\":540000,\"side_brush_work_time\":9999999,"
-                           "\"dust_collection_work_times\":9}]");
+                           "\"dust_collection_work_times\":1216}]");
     CHECK(rr_parts_read(j, left));
     CHECK_INT(left[RR_PART_MAIN_BRUSH], 50);
     CHECK_INT(left[RR_PART_SIDE_BRUSH], 0);
     CHECK_INT(left[RR_PART_FILTER], -1);
-    CHECK_INT(left[RR_PART_DUST_BAG], 90);
+    cJSON_Delete(j);
+    // How often the dock emptied the dustbin is no part's life.
+    j = cJSON_Parse("[{\"dust_collection_work_times\":1216}]");
+    CHECK(!rr_parts_read(j, left));
     cJSON_Delete(j);
     CHECK(!rr_parts_read(NULL, left));
 }

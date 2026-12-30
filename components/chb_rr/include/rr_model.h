@@ -149,9 +149,13 @@ static inline bool rr_can_resume(const rr_status_t *s)
 
 // ---- Parts that wear out -----------------------------------------------------------
 
+// The dust bag isn't one: the robot only counts how often the dock emptied it,
+// which says nothing about how full the bag is. The dock tells when it is full,
+// rr_status_t.dust_bag.
+
 typedef enum {
     RR_PART_MAIN_BRUSH, RR_PART_SIDE_BRUSH, RR_PART_FILTER, RR_PART_SENSORS,
-    RR_PART_STRAINER, RR_PART_DOCK_BRUSH, RR_PART_DUST_BAG, RR_PART_ROLLER,
+    RR_PART_STRAINER, RR_PART_DOCK_BRUSH, RR_PART_ROLLER,
     RR_PARTS
 } rr_part_t;
 

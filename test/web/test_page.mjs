@@ -412,6 +412,21 @@ const FLOWS = {
     ok(!p.errors.length, 'no script errors', p.errors);
   },
 
+  // The dust bag has no percentage and nothing to reset: the dock says when it is due.
+  async bag(b) {
+    for (const [what, error, line, sum] of [['the dock is content', 0, 'partBag', 'partsOk'], ['the dock wants a new one', 34, 'partDue', 'partsDueOne']]) {
+      const m = await mock(NORMAL + ',vac=charged,dock_error=' + error), p = await b.page(), L = JSON.parse(readFileSync(join(ROOT, 'i18n/ui/en.json')));
+      await p.open(m.base + '/' + m.robot);
+      await p.until(`!!document.querySelector('[href$="/parts"],[data-v$="/parts"]')`, 'the way to Maintenance');
+      ok(await p.run(`document.body.innerText.includes(${JSON.stringify(L[sum].replace('{name}', L['part.bag']))})`), what + ': the robot’s page says so');
+      await p.run(`location.hash='${m.robot.slice(1)}/parts'`);
+      await p.until(`!!document.querySelector('[data-k=p-dust_bag]')`, 'the row of the dust bag');
+      const r = await p.run(`(e=>({text:e.querySelector('.t2').textContent,warn:!!e.querySelector('.t2.warn'),more:e.querySelectorAll('button,.gau,.pr').length}))(document.querySelector('[data-k=p-dust_bag]'))`);
+      ok(r.text === L[line] && r.warn === !!error && !r.more, what + ': its row', r);
+      ok(!p.errors.length, 'no script errors', p.errors);
+    }
+  },
+
   // Ways to support the project, where there is internet to follow them.
   async support(b) {
     for (const [where, links, scenario] of [['at home', 2, NORMAL], ['on the hotspot', 0, 'mode=normal,admin=unset,via=hotspot,speed=0']]) {

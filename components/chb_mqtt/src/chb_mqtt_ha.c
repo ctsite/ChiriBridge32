@@ -59,7 +59,6 @@ static const entity_t ENTITIES[] = {
     PART(RR_PART_SENSORS, "_sensors", "Sensor cleanliness"),
     PART(RR_PART_STRAINER, "_strainer", "Dock strainer life"),
     PART(RR_PART_DOCK_BRUSH, "_dock_brush", "Dock brush life"),
-    PART(RR_PART_DUST_BAG, "_dust_bag", "Dust bag life"),
     PART(RR_PART_ROLLER, "_roller", "Mop roller life"),
     {.component = "binary_sensor", .suffix = "_charging", .name = "Charging", .device_class = "battery_charging",
      .category = "diagnostic", .value = "{{ 'ON' if value_json.Phase == 'charging' else 'OFF' }}"},
@@ -277,8 +276,16 @@ uint32_t mqh_signature(const chb_vac_t *v, uint32_t seen)
     return mqr_hash(h, v->firmware, strlen(v->firmware));
 }
 
+// What earlier versions offered: up to 0.3.0 a percentage of the dust bag, which
+// no robot measures.
+static void clear_old(const mqh_bridge_t *b, const char *slug)
+{
+    clear(b, "sensor", slug, "_dust_bag");
+}
+
 void mqh_robot(const mqh_bridge_t *b, const chb_vac_t *v, uint32_t seen)
 {
+    clear_old(b, v->slug);
     for (size_t i = 0; i < COUNT(ENTITIES); i++) {
         const entity_t *e = &ENTITIES[i];
         if (e->seen && !(seen & e->seen)) {
@@ -318,6 +325,7 @@ void mqh_robot(const mqh_bridge_t *b, const chb_vac_t *v, uint32_t seen)
 
 void mqh_robot_clear(const mqh_bridge_t *b, const char *slug)
 {
+    clear_old(b, slug);
     for (size_t i = 0; i < COUNT(ENTITIES); i++) {
         clear(b, ENTITIES[i].component, slug, ENTITIES[i].suffix);
     }
