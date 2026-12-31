@@ -1,6 +1,6 @@
 # Usage statistics
 
-From 0.4.0 a bridge can report, once a day and only after its owner agreed, on which version it runs, which models of robots it has, how often it restarts or crashes, and where. The reports are for making the project more stable and for knowing which models to work on.
+From 0.4.0 (0.4.0-beta.3 among its betas) a bridge can report, once a day and only after its owner agreed, on which version it runs, which models of robots it has, how often it restarts or crashes, and where. The reports are for making the project more stable and for knowing which models to work on.
 
 What visitors of the project's site and owners of a bridge are told is on the [privacy page](https://chiribridge32.ctsite.cc/privacy/). It and this document change together.
 

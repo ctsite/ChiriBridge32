@@ -364,7 +364,7 @@
     ],
     "pv_stats_h": "Usage statistics, only if you agree",
     "pv_stats": [
-      "From version 0.4.0 on, its beta versions included, the bridge’s page asks whether it may share usage statistics. Until you choose Share, nothing is sent. The answer stays on the bridge, so an update doesn’t ask again, unless its reports tell more than you were asked about. Your yes covers reports to this project only: a version that sends them somewhere else sends nothing until you turn sharing on there.",
+      "From version 0.4.0 on (0.4.0-beta.3 among its betas), the bridge’s page asks whether it may share usage statistics. Until you choose Share, nothing is sent. The answer stays on the bridge, so an update doesn’t ask again, unless its reports tell more than you were asked about. Your yes covers reports to this project only: a version that sends them somewhere else sends nothing until you turn sharing on there.",
       "The numbers are for making the project more stable and for knowing which models to work on. A report contains:"
     ],
     "pv_stats_list": [
@@ -800,7 +800,7 @@
     ],
     "pv_stats_h": "使用統計：你同意才送",
     "pv_stats": [
-      "從 0.4.0 版起（包含它的測試版），橋接器的網頁會問你，要不要分享使用統計。在你選「分享」之前，什麼都不會送。你的回答存在橋接器上，更新後不會再問，除非報告的內容比當時問你的還多。你同意的只有送到本專案：如果換上的版本會把報告送到別的地方，它什麼都不會送，除非你在那裡另外開啟分享。",
+      "從 0.4.0 版起（測試版從 0.4.0-beta.3 起），橋接器的網頁會問你，要不要分享使用統計。在你選「分享」之前，什麼都不會送。你的回答存在橋接器上，更新後不會再問，除非報告的內容比當時問你的還多。你同意的只有送到本專案：如果換上的版本會把報告送到別的地方，它什麼都不會送，除非你在那裡另外開啟分享。",
       "這些數字用來讓專案更穩定，也用來了解該優先處理哪些型號。一份報告的內容："
     ],
     "pv_stats_list": [
