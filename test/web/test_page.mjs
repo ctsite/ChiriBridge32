@@ -371,7 +371,8 @@ const FLOWS = {
     await says(p, 'can now be controlled on this page');
     await until(async () => (await m.api('GET', '/api/info')).mode === 'normal', 'setup is over without a home app');
     ok((await m.api('GET', '/api/info')).platform === 'off', 'and it stays off');
-    await p.run(`document.querySelector('[data-a=openRobots]').click()`);
+    // Not before the page has heard that setup is over.
+    await p.until(`(e=>e&&!e.disabled&&e.getAttribute('aria-disabled')!=='true'&&(e.click(),true))(document.querySelector('[data-a=openRobots]'))`, 'the way to the robots');
     await p.until(`location.hash==='#robots'&&!!document.querySelector('nav')`, 'the robots');
     ok(!p.errors.length, 'no script errors', p.errors);
   },
@@ -629,8 +630,12 @@ const FLOWS = {
     }
     await p.open(m.base + m.robot);
     await ready(p);
-    await p.run(`(e=>{e.focus();window.from_=e.innerText})([...document.querySelectorAll('.scr button[aria-haspopup],.scr button.r')].find(e=>e.offsetParent&&!e.disabled))`);
-    await key('Enter', 13);
+    // A button that has just changed takes no key for a moment, as with a tap.
+    for (let i = 0; i < 4 && !await p.run(`!!document.querySelector('.sheet')`); i++) {
+      await p.run(`(e=>{e.focus();window.from_=e.innerText})([...document.querySelectorAll('.scr button[aria-haspopup],.scr button.r')].find(e=>e.offsetParent&&!e.disabled))`);
+      await key('Enter', 13);
+      await p.until(`!!document.querySelector('.sheet')`, '', 2000).catch(() => {});
+    }
     await sleep(500);
     if (await p.run(`!!document.querySelector('.sheet')`)) {
       const l = await walk();

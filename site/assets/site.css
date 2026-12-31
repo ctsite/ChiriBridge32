@@ -167,7 +167,7 @@ pre code { padding: 0; background: none; font-size: 14px; overflow-wrap: normal;
 footer { margin-top: clamp(76px, 10vw, 120px); padding: 26px 0 60px; border-top: 1px solid var(--rule); color: var(--sub); font-size: 15px; }
 footer p + p { margin-top: 6px; }
 footer p:nth-of-type(2) { display: flex; flex-wrap: wrap; gap: 0 24px; }
-footer p:nth-of-type(2) a { display: inline-flex; align-items: center; min-height: 44px; }
+footer p:nth-of-type(2) a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
 esp-web-install-button, ewt-install-dialog { --md-sys-color-primary: #0055C4; --md-sys-color-on-primary: #fff; }
 
 @media (max-width: 1020px) {
