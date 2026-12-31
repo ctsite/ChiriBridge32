@@ -19,6 +19,7 @@
 #include "chb_ota.h"
 #include "chb_platform.h"
 #include "chb_settings.h"
+#include "chb_usage.h"
 #include "chb_web_priv.h"
 
 static void add_str_or_null(cJSON *o, const char *name, const char *v)
@@ -111,6 +112,11 @@ cJSON *json_info(const web_ctx_t *ctx)
         char update[32];
         chb_ota_update(update, sizeof(update));
         add_str_or_null(o, "update", update);
+    }
+    // The question about usage statistics is for the bridge's owner, at home.
+    cJSON *usage = ctx->session && !ctx->hotspot ? chb_usage_info_json() : NULL;
+    if (usage) {
+        cJSON_AddItemToObject(o, "usage", usage);
     }
     return o;
 }

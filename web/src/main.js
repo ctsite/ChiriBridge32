@@ -120,6 +120,7 @@ function hashRoute() {
     if (s === 'robots' && l.length === 1) go('robot', l[0].id); else go(s);
   }
   if (hs && hsKind()) A.hs();
+  usAuto();
 }
 
 // ---- One history for the page's Back and the browser's ---------------------

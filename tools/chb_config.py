@@ -74,6 +74,8 @@ OPTIONS = {
     "CHB_OTA_BUILD": ("str", "CONFIG_CHB_OTA_BUILD", ""),
     "CHB_FIRMWARE_NAME": ("str", "CONFIG_CHB_FIRMWARE_NAME", ""),
     "CHB_SIGNING_KEY": ("str", None, None),  # signing_lines()
+    # Usage statistics
+    "CHB_USAGE_URL": ("str", None, None),
     # MQTT
     "CHB_MQTT_CA_FILE": ("str", None, None),
     # First-boot presets
@@ -241,6 +243,9 @@ def check_values(v, langs_path=LANGUAGES):
     beta = v["CHB_OTA_BETA_URL"]
     if beta and (not re.match(r"^https?://[^\s/]+(/\S*)?$", beta) or len(beta) > 200):
         raise ConfigError("CHB_OTA_BETA_URL must be \"\" or an http:// or https:// address of at most 200 characters")
+    usage = v["CHB_USAGE_URL"]
+    if usage and (not re.match(r"^https?://[^\s/]+(/\S*)?$", usage) or len(usage) > 200):
+        raise ConfigError("CHB_USAGE_URL must be \"\" or an http:// or https:// address of at most 200 characters")
     if v["CHB_OTA_CA_FILE"] and not url.startswith("https://"):
         raise ConfigError("CHB_OTA_CA_FILE is for an https:// CHB_OTA_URL")
     if v["CHB_OTA_BUILD"] and not re.match(r"^[a-z0-9][a-z0-9-]{0,23}$", v["CHB_OTA_BUILD"]):
@@ -523,6 +528,8 @@ def selftest():
         expect('#undef CHB_OTA_BETA_URL\n#define CHB_OTA_BETA_URL "https://ota.example/kb/beta.json"\n', True,
                lambda g: g["CHB_OTA_BETA_URL"] == "https://ota.example/kb/beta.json")
         expect('#undef CHB_OTA_BETA_URL\n#define CHB_OTA_BETA_URL "beta.json"\n', False)
+        expect('#undef CHB_USAGE_URL\n#define CHB_USAGE_URL ""\n', True, lambda g: g["CHB_USAGE_URL"] == "")
+        expect('#undef CHB_USAGE_URL\n#define CHB_USAGE_URL "usage.example/v1"\n', False)
         expect('/* #undef CHB_MATTER\n#define CHB_MATTER 0 */\n', True, lambda g: g["CHB_MATTER"] == 1)
         expect('#undef CHB_UI_LANGUAGES\n#define CHB_UI_LANGUAGES "xx-nope"\n', False)
         expect('#undef CHB_WIFI_PASSWORD\n#define CHB_WIFI_PASSWORD "secret12"\n', False)  # no SSID

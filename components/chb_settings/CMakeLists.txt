@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 idf_component_register(
-    SRCS "src/chb_settings.c" "src/chb_settings_doc.c" "src/chb_crash.c"
+    SRCS "src/chb_settings.c" "src/chb_settings_doc.c" "src/chb_restarts.c" "src/chb_crash.c"
     INCLUDE_DIRS "include"
     REQUIRES esp_common
     PRIV_REQUIRES esp_app_format nvs_flash log freertos esp_timer esp_system soc)

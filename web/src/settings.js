@@ -106,7 +106,7 @@ POLL.settings = [30000, 4000, function () { return loadVacs(); }];
 // What is set once: rows that lead to a page or ask first, never a form.
 V.settings = function () {
   var i = S.info, p = plat(), b = S.bridge, pw = adm() === 'set', mt = p === 'matter', a = account(), st = acctState();
-  var h = head(t('settingsTitle'), '', 1) + hd(t('bridgeHd')) +
+  var h = head(t('settingsTitle'), '', 1) + (single() ? usCard() : '') + hd(t('bridgeHd')) +
     card(navRow('fw', t('fwLink'), '#fw', i.update ? t('fwNew', {v: i.update}) : '', 'ok', i.version) +
       navRow('wifi', t('netTitle'), '#net', pw ? facts([i.hostname, i.wifi_ssid]) : t('noPwRow'), pw ? '' : 'warn') + navRow('info', t('infoLink'), '#info'));
   h += hd(t('homeHd')) + card(navRow(p ? mt ? 'matter' : 'home' : 'page', t('platT'), '#plat', p ? t('pn.' + p) : platText(i.platform)) +
@@ -373,7 +373,7 @@ V.info = function () {
   var ac = sv.account || {}, cloud = ac.state === 'ok' ? t(ac.cloud ? 'cloudUp' : 'cloudDown') : ac.state === 'expired' ? t('acctOld') : t('acctNoneV');
   h += grp(t('ig.svc'), row(t('bk.plat'), platText(sv.platform, sv.controllers)) + row(t('tab.mqtt'), te('mq.', mq.state || 'off')) +
     (mq.broker ? row(t('bi.broker'), mq.broker) + row('TLS', t(mq.tls ? 'onV' : 'offV')) + row(t('bi.client'), mq.client_id) : '') + row(t('acctT'), cloud, ac.state === 'expired' || ac.state === 'ok' && !ac.cloud ? 'warn' : ''));
-  return h + '<div class="ac">' + btn(copyLabel('info', T('copyInfo')), 'copyInfo', {cls: 'b2 sm', html: 1}) + '</div>';
+  return h + usSettings() + '<div class="ac">' + btn(copyLabel('info', T('copyInfo')), 'copyInfo', {cls: 'b2 sm', html: 1}) + '</div>';
 };
 A.copyInfo = function () {
   if (S.bdbg) return copyText(S.bdbg, 'info');

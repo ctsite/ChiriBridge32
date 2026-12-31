@@ -430,6 +430,96 @@ const FLOWS = {
     }
   },
 
+  // Usage statistics: the question comes by itself once, only an answer
+  // answers it, and the switch does the same later.
+  async usage(b) {
+    const L = JSON.parse(readFileSync(join(ROOT, 'i18n/ui/en.json'))), ask = `(document.querySelector('.sheet')||{innerText:''}).innerText.includes(${JSON.stringify(L.usTitle)})`;
+    const share = async m => (await m.api('GET', '/api/info')).usage, gone = p => p.until(`!document.querySelector('.sheet')`, 'the sheet goes');
+    const start = async (scenario, at) => { const m = await mock(NORMAL + ',vac=charged,' + scenario), p = await b.page(); await p.open(m.base + at); return [m, p]; };
+    await Promise.all([
+      async () => { // yes, on the list of robots
+        const [m, p] = await start('usage=ask', '/#robots');
+        await p.until(ask, 'the question comes by itself');
+        ok(await p.run(`document.querySelectorAll('.sheet .tips>div').length===2&&document.querySelectorAll('.sheet .sbar button').length===2`), 'two tips and two answers');
+        const w = await p.run(`[...document.querySelectorAll('.sheet .sbar button')].map(e=>Math.round(e.getBoundingClientRect().width))`);
+        ok(Math.abs(w[0] - w[1]) < 2, 'the answers are as wide as each other', w);
+        await until(async () => (await share(m)).seen === true, 'the bridge knows that it was asked');
+        ok((await share(m)).share === null, 'which is no answer');
+        await sleep(450);
+        await click(p, '#us-more');
+        await p.until(`!!document.getElementById('us-rep')`, 'what is sent');
+        const r = JSON.parse(await p.run(`document.getElementById('us-rep').value`));
+        ok(r.schema === 1 && r.robots === r.models.reduce((n, x) => n + x.robots, 0) && r.models.every(x => /^roborock\.vacuum\./.test(x.model)), 'the report', r);
+        const vacs = (await m.api('GET', '/api/status')).vacs, all = await p.run(`document.querySelector('.sheet').innerText+document.getElementById('us-rep').value`);
+        ok(!vacs.some(v => all.includes(v.name) || all.includes(v.id)), 'names no robot');
+        ok(await p.run(`document.querySelector('.sheet a').href`) === 'https://chiribridge32.ctsite.cc/privacy/#statistics', 'where the privacy notes are');
+        await p.tap(L.back);
+        await p.until(ask, 'back at the question');
+        await p.run(`[...document.querySelectorAll('.sheet .sbar button')][1].click()`);
+        ok((await share(m)).share === null, 'the second tap of a double tap is no answer');
+        await sleep(450);
+        await p.tap(L.usYes);
+        await gone(p);
+        ok((await share(m)).share === true, 'yes');
+        await p.run(`location.hash='#info'`);
+        await p.until(`!!document.querySelector('[data-a=usSw][aria-checked=true]')`, 'the switch is on');
+        await click(p, '[data-a=usSw]');
+        await until(async () => (await share(m)).share === false, 'and turns it off at once');
+        await m.set('usage_save=fail');
+        await click(p, '[data-a=usSw]');
+        await p.until(`!!document.querySelector('[data-a=usSw][aria-checked=false]:not(:disabled)')&&!!document.querySelector('[role=alert],.toast')`, 'what was not saved goes back');
+        ok(!p.errors.length, 'no script errors', p.errors);
+      },
+      async () => { // closed: the card keeps it, and it doesn't come again
+        const [m, p] = await start('usage=ask', '/#robots');
+        await p.until(ask, 'the question comes by itself');
+        await sleep(450);
+        for (const type of ['rawKeyDown', 'keyUp']) await p.call('Input.dispatchKeyEvent', {type, key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27});
+        await gone(p);
+        ok((await share(m)).share === null, 'closing is no answer');
+        await p.open(m.base + '/?2#robots');
+        await p.until(`!!document.querySelector('.pill[data-a=usAsk]')`, 'the card');
+        await sleep(600);
+        ok(!await p.run(`!!document.querySelector('.sheet')`), 'it does not come twice');
+        await click(p, '.pill[data-a=usAsk]');
+        await p.until(ask, 'the card opens it');
+        await m.set('usage_save=fail');
+        await p.tap(L.usNo);
+        await p.until(`!!document.querySelector('.sheet [role=alert]')`, 'what went wrong is said in it');
+        await m.set('usage_save=ok');
+        await p.tap(L.usNo);
+        await gone(p);
+        ok((await share(m)).share === false && !await p.run(`!!document.querySelector('[data-a=usAsk]')`), 'no, and the card goes');
+        ok(!p.errors.length, 'no script errors', p.errors);
+      },
+      async () => { // where it stays away
+        for (const [s, at] of [['usage=ask', m => m.robot + '/video'], ['usage=ask', m => m.robot + '/rc'], ['usage=ask', () => '/#pairing'], ['usage=none', () => '/#robots'], ['usage=off', () => '/#robots']]) {
+          const m = await mock(NORMAL + ',vac=charged,' + s), p = await b.page();
+          await p.open(m.base + at(m));
+          await sleep(1500);
+          ok(!await p.run(ask), `not asked with ${s} on ${at(m)}`);
+          m.stop();
+        }
+      },
+      async () => { // a robot that needs somebody comes first
+        const m = await mock(NORMAL + ',vac=stuck,usage=ask'), p = await b.page();
+        await p.open(m.base + m.robot);
+        await ready(p);
+        await sleep(800);
+        ok(!await p.run(ask), 'not over an error');
+        await m.set('vac=charged');
+        await p.open(m.base + '/?2' + m.robot.slice(1));
+        await p.until(ask, 'but on the page of a robot that is well');
+      },
+      async () => { // right after a start
+        const [, p] = await start('usage=checking', '/#robots');
+        await sleep(1500);
+        ok(!await p.run(ask), 'not while the bridge finds out whose version it runs');
+        await p.until(ask, 'and then it is asked');
+      },
+    ].map(f => f()));
+  },
+
   // Ways to support the project, where there is internet to follow them.
   async support(b) {
     for (const [where, links, scenario] of [['at home', 2, NORMAL], ['on the hotspot', 0, 'mode=normal,admin=unset,via=hotspot,speed=0']]) {

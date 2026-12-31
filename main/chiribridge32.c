@@ -22,6 +22,7 @@
 #include "chb_settings.h"
 #include "chb_settings_doc.h"
 #include "chb_tls.h"
+#include "chb_usage.h"
 #include "chb_web.h"
 #include "sdkconfig.h"
 
@@ -203,6 +204,7 @@ void app_main(void)
     chb_button_start(on_button_reset);
     chb_ota_self_test_start();
     chb_ota_look_start();
+    chb_usage_start();
     ESP_LOGI(TAG, "Started; setup %s; %u bytes free, largest block %u", done ? "finished" : "not finished",
              (unsigned)heap_caps_get_free_size(MEM_CAPS), (unsigned)heap_caps_get_largest_free_block(MEM_CAPS));
     const esp_timer_create_args_t t = {.callback = report_failed_allocs, .name = "chb_mem"};

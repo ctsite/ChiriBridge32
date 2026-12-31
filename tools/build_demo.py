@@ -92,7 +92,7 @@ def vacuum(v, n):
 def home(code, words, version):
     """Everything one language's demo begins with."""
     mock.one_language(code)
-    b = mock.Bridge(mock.parse_scenario("mode=normal,admin=set,vac=charged,speed=0"), 80)
+    b = mock.Bridge(mock.parse_scenario("mode=normal,admin=set,vac=charged,speed=0,usage=none"), 80)
     b.version = version
     for dev in b.devices:
         dev["name"] = words["demo_shared"] if dev["id"] in mock.SHARED else dev["name"]

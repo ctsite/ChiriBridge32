@@ -87,6 +87,10 @@ SCENARIOS = {
     "size": (["known", "unknown"], "Install: download size known, or not (pct null)"),
     "sessions": (["drop", "keep"], "whether a restart ends login sessions"),
     "mqtt": (["ok", "error"], "MQTT connection result"),
+    "usage": (["off", "ask", "again", "unanswered", "on", "checking", "none"],
+              "usage statistics: off, never asked, answered before a report told more, asked but not answered, on, the bridge still finding "
+              "out whose version it runs, or a build without them"),
+    "usage_save": (["ok", "fail"], "saving the choice about usage statistics"),
     "power": (["steady", "brownouts", "crash"], "the last restart: a normal one, low voltage, or a crash"),
     "ws": (["on", "off"], "live updates over /api/ws, or refused so the page falls back to polling"),
 }
@@ -759,6 +763,7 @@ class Bridge:
                      "password_set": True, "topic": None, "telemetry_s": 60, "ha_discovery": True,
                      "state": "connected" if normal else "off", "error": None}
         self.seq = 0
+        self.usage_reset()
         self.logs = []
         self.log("I", "boot", "ChiriBridge32 %s (mock), ESP32-S3, restart reason: %s" % (self.version,
                                                                                         self.restart_reason))
@@ -893,6 +898,7 @@ class Bridge:
         # After setup the bridge stays on its saved network while it tries
         # another one, and when that fails.
         joined = self.wifi["phase"] == "joined" or (self.mode == "normal" and self.net_ssid)
+        usage = self.usage_info() if logged_in and via == "home" else None
         return {
             "name": "ChiriBridge32", "bridge_id": BRIDGE_ID, "hostname": self.hostname + ".local",
             "ip": self.home_ip() if joined else None,
@@ -904,7 +910,43 @@ class Bridge:
             "psram": self.sc["psram"] == "yes", "admin": self.admin, "admin_set": self.admin == "set",
             "logged_in": logged_in, "account": self.account_view(logged_in), "vacs": len(self.vacs),
             **({"update": self.update()} if logged_in else {}),
+            **({"usage": usage} if usage else {}),
         }
+
+    # Usage statistics (docs/usage-statistics.md): nothing leaves this mock.
+    def usage_reset(self):
+        pick = self.sc["usage"]
+        self.usage = {"share": {"on": True, "off": False}.get(pick), "seen": pick in ("unanswered", "on", "off")}
+        if pick == "again":
+            self.usage["again"] = True
+        self.usage_id = "1804289383.846930886" if pick in ("on", "again") else None
+        self.usage_sent = int(now()) - 7200 if pick in ("on", "again") else None
+        self.usage_ready_at = now() + (15 if pick == "checking" else 0)
+
+    def usage_info(self):
+        if self.sc["usage"] == "none":
+            return None
+        return dict(self.usage) if now() >= self.usage_ready_at else {"ready": False}
+
+    def usage_view(self):
+        on, models = self.usage["share"], {}
+        for v in self.vacs:
+            m = models.setdefault("roborock.vacuum." + v.model, [0, 0])
+            m[0] += 1
+            m[1] += self.sc["local"] == "cloud"
+        report = {
+            "schema": 1, "report": "daily", "id": self.usage_id, "firmware": self.version,
+            "official": self.sc["build"] == "official", "build": "esp32s3", "channel": self.channel,
+            "psram": self.sc["psram"] == "yes", "platform": self.platform or "none", "paired": self.controllers() > 0,
+            "mqtt": self.mqtt["state"] != "off", "uptime_h": int(now() - self.started) // 3600,
+            "restarts": {"power": 0, "planned": 1 if on else 0, "rollback": 0, "low_voltage": 0, "crash": 1 if on else 0,
+                         "watchdog": 0, "other": 0},
+            "crash_after_h": 30 if on else None,
+            "crash_at": "4201848e 42018a10 4201b0c4" if on and self.sc["build"] == "official" else None,
+            "robots": len(self.vacs),
+            "models": [{"model": m, "robots": n, "cloud_robots": c} for m, (n, c) in sorted(models.items())],
+        }
+        return dict(self.usage, host="chiribridge32.ctsite.cc", last_sent=self.usage_sent, report=report)
 
     def release(self):
         """The channel's latest version and its notes."""
@@ -1146,6 +1188,7 @@ ROUTES = {
     "firmware/upload": {"POST": "session"}, "backup": {"POST": "session"}, "restore/check": {"POST": "session"},
     "restore": {"POST": "session"}, "factory-reset": {"POST": "session"},
     "network": {"GET": "session", "PUT": "session"}, "timezone": {"GET": "session", "PUT": "session"},
+    "usage": {"GET": "session", "PUT": "session"},
 }
 # How signing in ends in each scenario.
 SIGN_ERRORS = {"rejected": (403, "account_rejected"), "code_wrong": (410, "code_wrong"),
@@ -1340,6 +1383,8 @@ class Handler(BaseHTTPRequestHandler):
             if keys & {"mode", "admin", "platforms", "platform", "power"}:
                 b.reset()
             else:
+                if "usage" in keys:
+                    b.usage_reset()
                 if changes.get("account") in ("ok", "none", "expired") and b.account["state"] != changes["account"]:
                     b.set_account(changes["account"])
                 if "vacs" in keys:
@@ -2020,6 +2065,37 @@ class Handler(BaseHTTPRequestHandler):
         for c in list(self.b.ws):
             self.b.drop_ws(c)  # each page connects again if it still may
         self.send(200, {}, headers={"Set-Cookie": "chb_session=; Max-Age=0; Path=/"})
+
+    # ---- usage statistics --------------------------------------------------------
+
+    def need_usage(self):
+        if self.via() != "home":
+            return self.err(403, "home_network_only")
+        u = self.b.usage_info()
+        return True if u and "ready" not in u else self.err(404, "not_found")
+
+    def get_usage(self):
+        if self.need_usage():
+            self.send(200, self.b.usage_view())
+
+    def put_usage(self):
+        b, d = self.b, self.json()
+        if not self.need_usage():
+            return
+        share = d.get("share")
+        if not (isinstance(share, bool) if "share" in d else d.get("seen") is True):
+            return self.bad()
+        if b.sc["usage_save"] == "fail" and "share" in d:
+            return self.err(500, "storage")
+        b.usage["seen"] = True
+        if "share" in d and share is not b.usage["share"]:
+            b.usage["share"] = share
+            if not (share and b.usage.pop("again", False) and b.usage_id):  # a second yes goes on with the number
+                b.usage_id = "%d.%d" % (random.randint(1, 2**31 - 1), random.randint(1, 2**31 - 1)) if share else None
+                b.usage_sent = None
+            b.usage.pop("again", None)
+            b.log("I", "usage", "Usage statistics turned %s" % ("on" if share else "off"))
+        self.send(200, b.usage_view())
 
     # ---- network and time zone ---------------------------------------------------
 

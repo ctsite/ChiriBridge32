@@ -61,7 +61,8 @@ DEFAULT_OUT = ROOT / "web" / "dist"
 # only flash and load time over the setup hotspot.
 LIMIT = 131072
 # Concatenated in this order inside one function scope.
-JS_FILES = ("core.js", "views.js", "map.js", "robots.js", "setup.js", "settings.js", "homescreen.js", "main.js")
+JS_FILES = ("core.js", "views.js", "map.js", "robots.js", "setup.js", "settings.js", "usage.js", "homescreen.js",
+            "main.js")
 
 # String lookups: t('key'), T(), tl(); tn('key', n) / Tn(), which pick
 # key0 (when present) or the plural form's key (key1, keyN, keyFew...) by

@@ -91,6 +91,17 @@
 // signed or not.
 #define CHB_SIGNING_KEY ""
 
+// ---- Usage statistics -------------------------------------------------------
+// Where a bridge posts its small daily report once the person at its
+// settings page chose Share: the project's relay, which passes the numbers
+// on to Google Analytics (docs/usage-statistics.md, relay/usage/). Nothing
+// is sent before that choice. Your own build asks too, and its reports say
+// that it is not an official one. Change this to the address of your own
+// copy of the relay, or to "" to leave the feature out; whoever publishes
+// builds for other people should do one of the two.
+
+#define CHB_USAGE_URL "https://chiribridge32.ctsite.cc/usage/v1"
+
 // ---- MQTT -------------------------------------------------------------------
 // A broker with a self-signed certificate: its CA certificate (PEM), as a
 // file in config/ or an absolute path. With it, only brokers whose

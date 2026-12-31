@@ -34,6 +34,11 @@
 // #undef  CHB_SIGNING_KEY
 // #define CHB_SIGNING_KEY "/path/to/my_signing_key.pem"
 
+// Usage statistics to a relay of your own, or "" to leave them out:
+//
+// #undef  CHB_USAGE_URL
+// #define CHB_USAGE_URL "https://usage.example.net/usage/v1"
+
 // Skip the setup hotspot: join this network on first boot.
 //
 // #undef  CHB_WIFI_SSID

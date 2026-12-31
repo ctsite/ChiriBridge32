@@ -265,7 +265,7 @@ V.robots = function () {
   var rest = S.vacs.filter(function (r) { return bad.indexOf(r) < 0; }).sort(byName);
   if (bad.length) h += hd(t('attnHd')) + card(bad.map(robotRow).join(''));
   if (rest.length) h += hd(t(bad.length ? 'allHd' : 'robotsTitle'), liveMark()) + card(rest.map(robotRow).join(''));
-  return h + card(navRow('acct', t('acctRow'), acctState() === 'none' ? '#signin' : '#acct', account().email ? t('acctAs', {user: account().email}) : ''), 'm24');
+  return h + usCard() + card(navRow('acct', t('acctRow'), acctState() === 'none' ? '#signin' : '#acct', account().email ? t('acctAs', {user: account().email}) : ''), 'm24');
 };
 function liveMark() {
   return '<span class="live"><span class="dot' + (S.wsUp ? ' on' : '') + '"></span>' + T(S.wsUp ? 'live' : 'notLive') + '</span>';

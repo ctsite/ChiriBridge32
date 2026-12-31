@@ -3,7 +3,7 @@ idf_component_register(
     SRCS "src/chb_web.c" "src/chb_web_api.c" "src/chb_web_auth.c" "src/chb_web_json.c" "src/chb_web_vacs.c" "src/chb_web_ws.c"
          "src/chb_web_qr.c"
     INCLUDE_DIRS "include"
-    PRIV_REQUIRES chb_base chb_core chb_settings chb_log chb_net chb_mqtt chb_ota esp_app_format esp_http_server esp_timer esp_system
+    PRIV_REQUIRES chb_base chb_core chb_settings chb_log chb_net chb_mqtt chb_ota chb_usage esp_app_format esp_http_server esp_timer esp_system
                   esp_hw_support heap mbedtls lwip log freertos spi_flash espressif__qrcode)
 
 # The one-file web UI, built from web/src/ and the language data in i18n/
