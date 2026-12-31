@@ -921,12 +921,12 @@ class Bridge:
             self.usage["again"] = True
         self.usage_id = "1804289383.846930886" if pick in ("on", "again") else None
         self.usage_sent = int(now()) - 7200 if pick in ("on", "again") else None
-        self.usage_ready_at = now() + (15 if pick == "checking" else 0)
 
     def usage_info(self):
-        if self.sc["usage"] == "none":
+        pick = self.sc["usage"]
+        if pick == "none":
             return None
-        return dict(self.usage) if now() >= self.usage_ready_at else {"ready": False}
+        return {"ready": False} if pick == "checking" else dict(self.usage)
 
     def usage_view(self):
         on, models = self.usage["share"], {}

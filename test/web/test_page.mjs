@@ -525,9 +525,10 @@ const FLOWS = {
         await p.until(ask, 'but on the page of a robot that is well');
       },
       async () => { // right after a start
-        const [, p] = await start('usage=checking', '/#robots');
+        const [m, p] = await start('usage=checking', '/#robots');
         await sleep(1500);
         ok(!await p.run(ask), 'not while the bridge finds out whose version it runs');
+        await m.set('usage=ask');
         await p.until(ask, 'and then it is asked');
       },
     ].map(f => f()));
