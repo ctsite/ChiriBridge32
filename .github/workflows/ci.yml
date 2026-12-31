@@ -58,8 +58,6 @@ jobs:
         run: python3 tools/chb_config.py selftest && python3 tools/chb_config.py show
       - name: What the website offers on each channel
         run: python3 test/tools/test_pages.py
-      - name: The relay of the usage statistics
-        run: node --test test/relay/worker_test.mjs
       - name: The simulated robots and cloud
         run: |
           python3 -m venv "$RUNNER_TEMP/venv"
@@ -80,6 +78,8 @@ jobs:
           node-version: 22
       - name: Build (fails above 128 KB)
         run: python3 tools/build_web.py
+      - name: The relay of the usage statistics
+        run: node --test test/relay/worker_test.mjs
       - name: Every screen in a browser
         run: node test/web/test_page.mjs
       - name: The website

@@ -453,9 +453,9 @@ const FLOWS = {
         const vacs = (await m.api('GET', '/api/status')).vacs, all = await p.run(`document.querySelector('.sheet').innerText+document.getElementById('us-rep').value`);
         ok(!vacs.some(v => all.includes(v.name) || all.includes(v.id)), 'names no robot');
         ok(await p.run(`document.querySelector('.sheet a').href`) === 'https://chiribridge32.ctsite.cc/privacy/#statistics', 'where the privacy notes are');
-        await p.tap(L.back);
+        // Both taps in one go, whatever the computer's pace: the second lands on Share.
+        await p.run(`(async()=>{const b=()=>[...document.querySelectorAll('.sheet .sbar button')].at(-1);b().click();await new Promise(r=>setTimeout(r,60));if(b().innerText.trim()!==${JSON.stringify(L.usYes)})throw new Error(b().innerText);b().click()})()`);
         await p.until(ask, 'back at the question');
-        await p.run(`[...document.querySelectorAll('.sheet .sbar button')][1].click()`);
         ok((await share(m)).share === null, 'the second tap of a double tap is no answer');
         await sleep(450);
         await p.tap(L.usYes);
@@ -490,6 +490,19 @@ const FLOWS = {
         await p.tap(L.usNo);
         await gone(p);
         ok((await share(m)).share === false && !await p.run(`!!document.querySelector('[data-a=usAsk]')`), 'no, and the card goes');
+        ok(!p.errors.length, 'no script errors', p.errors);
+      },
+      async () => { // the browser's Back closes it, and then goes back
+        const [m, p] = await start('usage=again', '/#mqtt');
+        await p.until(`document.querySelectorAll('.tabs button').length>3`, 'a page that does not ask');
+        await p.run(`document.querySelector('[data-v="#settings"]').click()`);
+        await p.until(ask, 'Settings does, also after an answer to an earlier question');
+        await p.run('history.back()');
+        await gone(p);
+        await sleep(300);
+        ok(await p.run(`location.hash==='#settings'`) && (await share(m)).share === null, 'Back closes it, which is no answer');
+        await p.run('history.back()');
+        await p.until(`location.hash==='#mqtt'`, 'and then goes back');
         ok(!p.errors.length, 'no script errors', p.errors);
       },
       async () => { // where it stays away

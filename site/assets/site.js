@@ -34,7 +34,8 @@
     document.addEventListener(type, function (e) {
       var a = e.button < 2 && e.target.closest('a[href]');
       if (!a || a.host === location.host) return;
-      track('link_click', {link_kind: a.host === 'github.com' ? 'github' : a.closest('#support,.tip') ? 'support' : /\.ctsite\.cc$/.test(a.host) ? 'project' : 'other', link_host: a.host});
+      var kind = a.host === 'github.com' ? 'github' : a.closest('#support,.tip') ? 'support' : /\.ctsite\.cc$/.test(a.host) ? 'project' : '';
+      if (kind) track('link_click', {link_kind: kind, link_host: a.host});
     });
   });
   // ESP Web Tools puts its dialog at the end of the page. Only that it started
