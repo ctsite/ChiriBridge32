@@ -52,6 +52,12 @@ The bridge's address (1 to 32 letters, digits and hyphens), the Wi-Fi network, a
 
 Made, changed or removed here. Forgotten: hold the board's button (BOOT) for 10 seconds. That clears the password, ends every session, and nothing else.
 
+### Usage statistics
+
+The page asks once whether the bridge may share [usage statistics](usage-statistics.md): on the list of robots, in Settings, or on a robot's own page, whichever is opened first. It stays away from live video, the remote control, a robot that reports an error, an update, and anything else that is open. **Share** and **Don't Share** are the only answers. Closing it sends nothing and leaves a card under the robots, or at the top of Settings while there is one robot. **Details** shows what this bridge would send.
+
+**Settings > Bridge Information** has the switch, and the same view of what is sent.
+
 ## Logs
 
 The last lines, and new ones as they come. English in every language, so that a report can be read by anybody.

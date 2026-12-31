@@ -9,7 +9,7 @@
 
 Parts run in this order and later ones need the earlier ones on a fresh
 bridge: setup, robots, commands, map, rpc, schedules, camera, faults, mqtt,
-platform, pauses, overtaken, logs, backup, update. Name some to repeat only those.
+platform, pauses, overtaken, usage, logs, backup, update. Name some to repeat only those.
 update sends the image the build made (CHB_BUILD_ROOT) to the bridge that runs it.
 """
 import base64
@@ -502,6 +502,33 @@ def part_overtaken():
     until("and goes", lambda: vac()["error"] == 0, 40)
 
 
+def part_usage():
+    """Usage statistics: nothing without a yes, a report soon after one, and nothing after a no."""
+    def usage(**put):
+        st, r, _ = api("PUT", "/api/usage", put) if put else api("GET", "/api/usage")
+        return ok(f"usage statistics {put}", st == 200, f"{st} {r}") and r
+    until("the bridge knows whose version it runs", lambda: "share" in (info().get("usage") or {}), 60)
+    ok("nobody has answered yet", info()["usage"] == {"share": None, "seen": False}, info()["usage"])
+    r = usage()["report"]
+    ok("there is no number before a yes", r["id"] is None, r)
+    ok("its robots", r["robots"] == len(vacs()) == sum(m["robots"] for m in r["models"]), r)
+    usage(seen=True)
+    time.sleep(20)
+    ok("asked, but not answered: nothing is sent", ctl("reports") == [] and info()["usage"]["share"] is None)
+    usage(share=True)
+    until("the first report", lambda: len(ctl("reports")) == 1, 60)
+    got, now = (ctl("reports") or [{}])[0], usage()
+    ok("it is what the page shows", got.get("report") == "first" and got.get("id") and now["last_sent"] and
+       {**got, "report": 0, "uptime_h": 0} == {**now["report"], "report": 0, "uptime_h": 0}, [got, now])
+    restarted("a restart that was asked for", lambda: api("POST", "/api/restart"))
+    until("the answer outlives it", lambda: (info().get("usage") or {}).get("share") is True, 60)
+    after = usage()["report"]
+    ok("the restart is counted, by its reason", after["restarts"]["planned"] == 1 and sum(after["restarts"].values()) == 1 and after["id"] == got.get("id"), after)
+    off = usage(share=False)
+    ok("a no takes the number away", off["share"] is False and off["report"]["id"] is None and not off["last_sent"], off)
+    ok("one report, no more", len(ctl("reports")) == 1)
+
+
 def part_logs():
     st, r, _ = api("GET", "/api/logs")
     ok("logs", st == 200 and r["lines"])
@@ -587,7 +614,7 @@ def part_update():
     ok("with its settings", len(vacs()) == 3)
 
 
-PARTS = ["setup", "robots", "commands", "map", "rpc", "schedules", "camera", "faults", "mqtt", "platform", "pauses", "overtaken", "logs", "backup", "update"]
+PARTS = ["setup", "robots", "commands", "map", "rpc", "schedules", "camera", "faults", "mqtt", "platform", "pauses", "overtaken", "usage", "logs", "backup", "update"]
 
 
 def main():

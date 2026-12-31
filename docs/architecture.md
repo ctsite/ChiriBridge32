@@ -43,6 +43,7 @@ The camera's picture isn't in this drawing: it goes from the robot to the browse
 | `chb_homekit`, `chb_matter` | The smart home platforms, one at a time or none |
 | `chb_mqtt` | MQTT and Home Assistant discovery |
 | `chb_ota` | Updates, their checks and their self-test |
+| `chb_usage` | [Usage statistics](usage-statistics.md): the choice, and one small report a day after a yes |
 | `chb_web` | The page, its API and its WebSocket |
 | `chb_button` | The board's button: 10 seconds clear the admin password |
 

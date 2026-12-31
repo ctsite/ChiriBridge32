@@ -1329,6 +1329,11 @@ async def test_control():
         check([r["why"] for r in await get("/rejected?clear=1")], ["no Hawk signature"])
         check(await get("/rejected"), [])
         check(set(await get("/faults")), {"cloud", "robot"})
+        # The usage statistics: a report is kept, one that tells too much isn't.
+        check((await a.http("POST", "/usage/v1", body=b'{"schema": 1, "report": "first"}'))[0], 204)
+        check((await a.http("POST", "/usage/v1", body=json.dumps({"schema": 1, "models": [sim.unit("top").duid]}).encode()))[0], 400)
+        check(await get("/reports"), [{"schema": 1, "report": "first"}])
+        check([r["where"] for r in await get("/rejected?clear=1")], ["usage statistics"])
 
 
 def test_programs():

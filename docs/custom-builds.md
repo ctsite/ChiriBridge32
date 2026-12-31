@@ -28,6 +28,7 @@ The official image carries both smart home platforms and every language, and upd
 | `CHB_OTA_BUILD` | `""` | The last part of the file name the bridge looks for; `""` means the chip |
 | `CHB_FIRMWARE_NAME` | `""` | The name told to the web installer |
 | `CHB_SIGNING_KEY` | `""` | A private key to sign your images with ([below](#signing)) |
+| `CHB_USAGE_URL` | the project's relay | Where bridges that share [usage statistics](#usage-statistics) report; `""` leaves them out |
 | `CHB_MQTT_CA_FILE` | `""` | The CA certificate of an MQTT broker with a certificate of its own |
 | `CHB_WIFI_SSID`, `CHB_WIFI_PASSWORD` | `""` | [First boot](#first-boot-presets): join this network |
 | `CHB_MQTT_HOST`, `_PORT`, `_TLS`, `_USER`, `_PASSWORD`, `_PREFIX` | empty | First boot: start with MQTT on |
@@ -35,6 +36,10 @@ The official image carries both smart home platforms and every language, and upd
 | `CHB_BUTTON_GPIO` | `-1` | The reset button; `-1` means the board's boot button |
 
 Files are named in `config/` or by an absolute path. A private key must not sit in `config/`: git doesn't ignore it there.
+
+## Usage statistics
+
+Builds of your own ask the same question as the project's and report only after a yes, to the project's relay, marked as not official ([usage-statistics.md](usage-statistics.md)). To leave the question, the switch and the reports out, set `CHB_USAGE_URL` to `""`. **If you publish builds for other people**, do that or name a relay of your own (`relay/usage/`), so that their bridges don't report to this project.
 
 ## First-boot presets
 

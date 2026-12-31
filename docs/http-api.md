@@ -78,6 +78,7 @@ A request without the session it needs gets `401 login_required`. Sessions live 
 }
 ```
 
+- `usage` (signed in, from the home network): `{"share", "seen", "again"?}` as in [`/api/usage`](#status-and-robots), or `{"ready": false}` until the bridge has read whose version it runs. Missing in a build without usage statistics.
 - `mode`: `setup` until `/api/setup/finish`, then `normal`.
 - `setup_screen`: the last setup screen reached on the home network, or `null`. Opening the bridge's address continues there.
 - `admin`: `unset` (no password, nothing decided), `set`, or `declined` (the person chose to go without one). `admin_set` is `admin == "set"`. `logged_in` is `true` for a request that counts as signed in, which without a password is every request from the home network.
@@ -178,6 +179,8 @@ The sign-in's errors: `403 account_rejected` (a wrong address or password), `410
 | `POST` | `/api/vacs/{id}/rpc` | Below |
 | `GET` | `/api/scenes` | `{"scenes": [{"id", "name", "vacs": [robot IDs]}]}`: the routines of the Roborock app |
 | `POST` | `/api/scenes/{id}/run` | Run one (`202`). `409 {"error": "account_expired"}` without a working account |
+| `GET` | `/api/usage` | [Usage statistics](usage-statistics.md): `{"share": true \| false \| null, "seen": bool, "again"?: true, "host", "last_sent": <unix time> \| null, "report": {…}}`. `share` is `null` until somebody answers; `seen` says that the question has opened by itself; `again` that an earlier answer was to another question; `report` is what the bridge would send now, with `id` `null` while nothing is shared. Home network only (`403 home_network_only`); `404` in a build without them, and for a few seconds after a start |
+| `PUT` | `/api/usage` | `{"share": bool}` or `{"seen": true}`; answers like `GET`. A first report follows a yes after about 15 seconds |
 | `POST` | `/api/restart` | Restart the bridge (`202`) |
 
 `bridge` in `/api/status`:

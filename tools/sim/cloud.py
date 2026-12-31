@@ -253,6 +253,7 @@ ROBOT_VALUES = {
 class Simulation:
     def __init__(self, options):
         o = self.o = options
+        self.reports = []  # of the usage statistics
         self.rejected = collections.deque(maxlen=200)
         self.faults = {}
         self.generation = 0
@@ -563,7 +564,7 @@ class Simulation:
                 return  # the connection ends without an answer
             data = out if isinstance(out, bytes) else json.dumps(out).encode()
             close = headers.get("connection", "").lower() == "close" or version == "HTTP/1.0"
-            reason = {200: "OK", 400: "Bad Request", 401: "Unauthorized", 404: "Not Found",
+            reason = {200: "OK", 204: "No Content", 400: "Bad Request", 401: "Unauthorized", 404: "Not Found",
                       405: "Method Not Allowed", 503: "Service Unavailable"}.get(status, "Error")
             writer.write(("HTTP/1.1 %d %s\r\nDate: %s\r\nContent-Type: application/json;charset=UTF-8\r\n"
                           "Content-Length: %d\r\nConnection: %s\r\n\r\n" % (
@@ -573,11 +574,30 @@ class Simulation:
             if close:
                 return
 
+    def _usage(self, q):
+        """The relay of the usage statistics, which only exists here: it keeps what a bridge sends."""
+        try:
+            report = json.loads(q.body) if q.method == "POST" else None
+            if not isinstance(report, dict) or report.get("schema") != 1:
+                raise Refused("no report")
+            for u in self.units.values():
+                for what in (u.duid, u.name, u.sn, u.local_key):
+                    if what and str(what) in q.body.decode():
+                        raise Refused("it tells something of %s that is nobody's business" % u.key)
+        except (ValueError, Refused) as e:
+            self.reject("usage statistics", e)
+            return 400, {}
+        self.reports.append(report)
+        log("usage statistics: a %s report", report.get("report"))
+        return 204, b""
+
     async def _http_api(self, reader, writer):
         await self._http(reader, writer, self._api, "web API")
 
     def _api(self, q):
         """(HTTP status, answer) of a request to the web API."""
+        if q.path == "/usage/v1":
+            return self._usage(q)
         if self.hit("rest_silent"):
             async def never():
                 await asyncio.sleep(3600)
@@ -1170,6 +1190,8 @@ class Simulation:
                 if p.get("clear"):
                     self.rejected.clear()
                 return 200, out
+            elif q.path == "/reports":  # usage statistics that came
+                return 200, self.reports
             elif q.path == "/call":  # as the maker's app would, past every check
                 unit = self.unit(key)
                 try:
@@ -1193,7 +1215,7 @@ class Simulation:
             elif q.path == "/faults":
                 return 200, {"cloud": CLOUD_FAULTS, "robot": {**ROBOT_FAULTS, **ROBOT_VALUES}}
             elif q.path not in ("/", "/state"):
-                return 404, {"error": "there are /state /fault /faults /rejected /call /map /expire /drop /speed"}
+                return 404, {"error": "there are /state /fault /faults /rejected /reports /call /map /expire /drop /speed"}
         except (ValueError, KeyError, AttributeError) as e:
             return 400, {"error": str(e)}
         return 200, self.state()

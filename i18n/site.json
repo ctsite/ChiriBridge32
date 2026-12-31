@@ -370,7 +370,7 @@
     "pv_stats_list": [
       "the firmware version, whether it is an official one or one you built yourself, the build for the board, the update channel, and whether the board has PSRAM;",
       "HomeKit, Matter or neither, whether a controller is paired, and whether MQTT is on;",
-      "how many robots the bridge has, their models (such as roborock.vacuum.s5), and how many of each are reached through the cloud;",
+      "how many robots the bridge has, their models (Roborock’s own code for each), and how many of each are reached through the cloud;",
       "how many hours the bridge has been running; how often it restarted since the last report and why: power, a restart somebody asked for, an update that was rolled back, low voltage, a crash, a hang or something else; how many hours it had run before the last crash, and where in the firmware that was (the same on every bridge with that version; a version you built yourself leaves it out);",
       "whether it is the first report, a daily one or the one after an update, and then which version the bridge was updated from;",
       "a random ID, made on the bridge when you agree and the same in every report until you turn sharing off. It is used for nothing else."
@@ -390,7 +390,7 @@
       ],
       [
         "Turning it off",
-        "On Bridge Information, turn off Share Usage Statistics. The bridge deletes its ID and sends nothing more. Erasing the bridge does the same. What Is Sent, on the same page, shows the whole report."
+        "On Bridge Information, turn off Share Usage Statistics. The bridge deletes its ID and sends nothing more. Erase All Settings does the same. What Is Sent, on the same page, shows the whole report."
       ],
       [
         "Removing earlier reports",
@@ -806,7 +806,7 @@
     "pv_stats_list": [
       "韌體版本、是官方版本還是自己編譯的版本、給哪種開發板的版本、更新通道，以及開發板有沒有 PSRAM；",
       "用 HomeKit、Matter 還是兩種都關閉，有沒有配對控制器，MQTT 有沒有開；",
-      "橋接器有幾台機器人、它們的型號（例如 roborock.vacuum.s5），以及每種型號有幾台是經過雲端連線；",
+      "橋接器有幾台機器人、它們的型號（石頭自己的型號代碼），以及每種型號有幾台是經過雲端連線；",
       "橋接器已經運作幾小時；上次報告之後重新開機了幾次，以及原因：接上電源、有人要求的重新開機、退回更新、電壓不足、當機、停止回應或其他原因；最近一次當機之前運作了幾小時，以及當機發生在韌體的哪個位置（同一版韌體都一樣；自己編譯的版本不送這一項）；",
       "這是第一份、每天的，還是更新後的報告；更新後的報告會寫是從哪個版本更新來的；",
       "一組隨機編號，在你同意時由橋接器產生，關閉分享之前每份報告都帶同一組，不用在別的地方。"
@@ -826,7 +826,7 @@
       ],
       [
         "怎麼關閉",
-        "在「橋接器資訊」關掉「分享使用統計」。橋接器會刪除它的編號，之後不再送出任何東西。清除橋接器也有同樣的效果。同一頁的「送出的內容」會顯示完整的報告。"
+        "在「橋接器資訊」關掉「分享使用統計」。橋接器會刪除它的編號，之後不再送出任何東西。「清除所有設定」也有同樣的效果。同一頁的「送出的內容」會顯示完整的報告。"
       ],
       [
         "刪除已送出的報告",

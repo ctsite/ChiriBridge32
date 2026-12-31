@@ -109,6 +109,7 @@ After a test without faults this list should be empty.
 | `/fault?map_retry=2&robot=top` | Turns a fault on or off; without `robot`, for all of them |
 | `/faults` | All there are |
 | `/rejected` | What was turned down, and why |
+| `/reports` | The [usage statistics](usage-statistics.md) that came. The simulated cloud is their relay, too, and refuses one that names a robot |
 | `/call?robot=top&method=app_start&params=[]` | A command that doesn't come from the bridge, as from the maker's app |
 | `/map?robot=top` | The map file |
 | `/expire` | Ends the sign-in: old tokens and connections are refused, signing in again works |

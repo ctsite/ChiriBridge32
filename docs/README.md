@@ -15,6 +15,7 @@
 - [Architecture](architecture.md)
 - [Roborock protocol](roborock-protocol.md)
 - [HTTP API](http-api.md)
+- [Usage statistics](usage-statistics.md)
 - [The page](web-ui.md) and [its texts](../i18n/README.md)
 - [Testing without a robot](testing.md)
 - [Release notes](https://github.com/ctsite/ChiriBridge32/releases)
