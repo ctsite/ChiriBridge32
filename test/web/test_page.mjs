@@ -82,8 +82,10 @@ const MAIN = `(document.getElementById('mainbtn')||{innerText:''})`;
 const buttons = p => p.run(`[...document.querySelectorAll('.act button')].map(b=>[b.innerText.trim(),!b.disabled])`);
 const ready = p => p.until(`${MAIN}.innerText!==''&&!!document.querySelector('.mpc canvas,.mpc svg')`, 'the robot with its map');
 const main = async p => { await sleep(450); await p.run(`${MAIN}.click()`); }; // it takes no tap right after it changed
-// Once it is there and may be used; the page draws a moment after each.
-const click = async (p, sel) => { await p.until(`(e=>e&&!e.disabled)(document.querySelector(${JSON.stringify(sel)}))`, sel); await p.run(`document.querySelector(${JSON.stringify(sel)}).click()`); await sleep(80); };
+// The page draws what changed in the next frame, which a busy computer takes its time for.
+const drawn = p => p.run('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(true))))');
+// Once it is there and may be used, and until the page shows what it did.
+const click = async (p, sel) => { await p.until(`(e=>e&&!e.disabled)(document.querySelector(${JSON.stringify(sel)}))`, sel); await p.run(`document.querySelector(${JSON.stringify(sel)}).click()`); await drawn(p); await sleep(80); };
 const playing = async p => {
   await p.until(`!!document.getElementById('vidv')`, 'the video is there', 15000);
   await p.until(`(v=>v&&v.videoWidth===320&&v.currentTime>0)(document.getElementById('vidv'))`, 'and its picture moves', 10000);
