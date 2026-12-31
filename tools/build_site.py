@@ -59,10 +59,18 @@ EWT_SHA512 = "i5qsHv1bnrb/9gmKEN7qIaDTMOMy6OctrgFVXStrU2s79erY2Z7IKydveNk0eDhQTa
 EWT_URL = "https://registry.npmjs.org/esp-web-tools/-/esp-web-tools-%s.tgz" % EWT_VERSION
 EWT_DIR = "assets/esp-web-tools-%s" % EWT_VERSION
 
+# The website's Google Analytics stream (assets/analytics.js), used after a
+# visitor allows it. The ID is public: every page that asks has it. The
+# bridges' reports go to a stream of their own, which only their relay knows
+# (docs/usage-statistics.md). "" builds a site without analytics.
+GA_ID = ""
+GOOGLE = "https://www.google.com/policies/privacy/partners/"
+
 # The title font, and the strings set in it.
 FONT = "Chiron GoRound TC"
 TITLES = ("h1", "map_h", "cam_h", "more_h", "demo_h", "home_h", "home_cols", "where_h", "fit_h", "need_h",
-          "docs_h", "family_h", "support_h", "inst_h1", "before_h", "steps_h", "after_h", "usb_h", "esptool_h")
+          "docs_h", "family_h", "support_h", "inst_h1", "before_h", "steps_h", "after_h", "usb_h", "esptool_h", "pv_h1",
+          "pv_bridge_h", "pv_stats_h", "pv_site_h", "pv_end_h")
 
 
 class Error(Exception):
@@ -97,6 +105,10 @@ def title(s):
 def rows(pairs):
     return "".join("<div><dt>%s</dt><dd>%s</dd></div>" % (rich(a), rich(b)) for a, b in pairs)
 
+
+# The pages: the folder of each, and what its title and description start with.
+KINDS = {"home": "", "install": "install/", "privacy": "privacy/"}
+KEYS = {"home": "", "install": "inst_", "privacy": "pv_"}
 
 # ---------------------------------------------------------------- the floor plan
 
@@ -282,13 +294,46 @@ def install(t, up, release):
     return out
 
 
-def page(reg, text, code, kind, release, assets, base):
+def consent_button(t, hidden=" hidden"):
+    return '<button type="button" class="quiet" data-consent-reset%s>%s</button>' % (hidden, esc(t["foot_analytics"]))
+
+
+def consent_bar(t, privacy):
+    """The question itself, in a template: analytics.js puts it on the page,
+    so crawlers and link previews that run no scripts never see it, and
+    data-nosnippet keeps it out of the search results of those that do."""
+    return ('<template id="consent-bar"><section class="consent" aria-label="%s" data-nosnippet><p>%s <a href="%s#website">%s</a></p>'
+            '<div><button type="button" data-consent="denied">%s</button><button type="button" data-consent="granted">%s</button></div></section></template>'
+            % (esc(t["ga_label"]), esc(t["ga_text"]), privacy, esc(t["foot_privacy"]), esc(t["ga_decline"]), esc(t["ga_allow"])))
+
+
+def privacy(t, ga):
+    """What the bridge and this site send. The bridge's page links to
+    #statistics, the question about analytics to #website."""
+    links = {"issues": REPO + "/issues", "google": GOOGLE}
+
+    def told(pairs):
+        # The button isn't copy: a mark holds its place through the markup.
+        return '<dl class="rows">%s</dl>' % "".join("<div><dt>%s</dt><dd>%s</dd></div>" % (
+            esc(a), rich(b, choice="\0", **links).replace("\0", consent_button(t, ""))) for a, b in pairs)
+    points = lambda items: '<ul class="says">%s</ul>' % "".join("<li>%s</li>" % rich(x) for x in items)  # noqa: E731
+    part = lambda name, head, *inner: '<section class="side" id="%s"><h2>%s</h2><div>%s</div></section>' % (name, title(head), "".join(inner))  # noqa: E731
+    return ['<section class="lead"><h1>%s</h1><p class="sub">%s</p><p>%s</p></section>' % (title(t["pv_h1"]), esc(t["pv_date"]), rich(t["pv_lead"])),
+            part("bridge", t["pv_bridge_h"], told(t["pv_bridge"])),
+            part("statistics", t["pv_stats_h"], "".join("<p>%s</p>" % rich(x) for x in t["pv_stats"]), points(t["pv_stats_list"]), told(t["pv_stats_more"])),
+            part("website", t["pv_site_h"], "<p>%s</p>" % rich(t["pv_site"]),
+                 points(t["pv_site_list"] + ([t["pv_site_kept"]] if ga else [])),
+                 told((t["pv_site_ga"] if ga else []) + t["pv_site_more"])),
+            part("questions", t["pv_end_h"], "<p>%s</p>" % rich(t["pv_end"], **links))]
+
+
+def page(reg, text, code, kind, release, assets, base, ga):
     t, lang = text[code], reg["by_code"][code]
-    sub = "install/" if kind == "install" else ""
+    sub = KINDS[kind]
     here = lang["site"]["dir"] + sub
     up = "../" * here.count("/")
     a = lambda name: up + assets[name]  # noqa: E731
-    title, desc = (t["inst_title"], t["inst_desc"]) if sub else (t["title"], t["desc"])
+    title, desc = [t[KEYS[kind] + k] for k in ("title", "desc")]
     others = [c for c in i18n.codes(reg) if c != code]
     where = lambda c: (up + reg["by_code"][c]["site"]["dir"] + sub) or "./"  # noqa: E731
     head = ['<!doctype html>', '<html lang="%s">' % esc(lang["html"]), '<head>', '<meta charset="utf-8">',
@@ -317,26 +362,33 @@ def page(reg, text, code, kind, release, assets, base):
                     % (json.dumps({c: reg["by_code"][c]["site"]["dir"] for c in i18n.codes(reg)}), json.dumps(reg["default"]),
                        json.dumps(i18n.detect_table(reg)), json.dumps(up or "./"), json.dumps(sub)))
     head.append('<script src="%s" defer></script>' % a("site.js"))
-    if not sub:
+    if ga:
+        head.append('<script src="%s" data-id="%s" data-host="%s" data-lang="%s" data-page="%s" defer></script>'
+                    % (a("analytics.js"), esc(ga), BASE.split("/")[2], esc(lang["html"]), kind))
+    if kind == "home":
         head.append('<script src="%s" defer></script>' % a("plan.js"))
-    elif release:
+    elif kind == "install" and release:
         head.append('<script type="module" src="%s%s/install-button.js"></script>' % (up, EWT_DIR))
     head.append('</head>')
     links = "".join('<a href="%s" lang="%s" hreflang="%s" data-lang="%s" aria-label="%s"><span class="wide">%s</span><span class="slim">%s</span></a>'
                     % (where(c), esc(reg["by_code"][c]["html"]), esc(reg["by_code"][c]["site"]["hreflang"]), esc(c), *[esc(reg["by_code"][c][k]) for k in ("name", "name", "label")]) for c in others)
-    nav = '<a class="in"%s>%s</a>' % (' href="./" aria-current="page"' if sub else ' href="install/"', esc(t["nav_install"]))
+    nav = '<a class="in"%s>%s</a>' % (' href="./" aria-current="page"' if kind == "install" else ' href="%sinstall/"' % ("../" if sub else ""), esc(t["nav_install"]))
     nav += '<a class="wide" href="%s/tree/main/docs">%s</a>' % (REPO, esc(t["nav_docs"]))
     nav += '<a class="tip" href="%s" aria-label="%s"><img src="%s" width="24" height="24" alt=""><span>%s</span></a>' % (BOBA, esc(t["support_boba"]), a("boba.png"), esc(t["support_boba"]))
     repo = ('<a class="repo" href="%s" aria-label="%s">%s<span>%s%s</span></a>'
             % (REPO, esc(t["nav_repo"].replace("{repo}", NAME)), GITHUB, NAME, "<small>%s</small>" % esc(release["version"]) if release else ""))
     links_out = zip(t["foot_links"], (REPO, REPO + "/releases", REPO + "/issues", REPO + "/blob/main/LICENSE"))
-    foot = [rich(t["foot_made"]), "".join('<a href="%s">%s</a>' % (url, esc(name)) for name, url in links_out)]
-    foot += [rich(p) for p in t["foot"]] + ([rich(t["inst_foot"], ewt=EWT_VERSION, license=up + EWT_DIR + "/LICENSE")] if sub and release else [])
+    away = "./" if kind == "privacy" else "../privacy/" if sub else "privacy/"
+    foot = [rich(t["foot_made"]), "".join('<a href="%s">%s</a>' % (url, esc(name)) for name, url in links_out)
+            + '<a href="%s"%s>%s</a>' % (away, ' aria-current="page"' if kind == "privacy" else "", esc(t["foot_privacy"])) + (consent_button(t) if ga else "")]
+    foot += [rich(p) for p in t["foot"]] + ([rich(t["inst_foot"], ewt=EWT_VERSION, license=up + EWT_DIR + "/LICENSE")] if kind == "install" and release else [])
     body = ['<body%s>' % (' class="doc"' if sub else ""), '<a class="skip" href="#main">%s</a>' % esc(t["skip"]),
+            consent_bar(t, away) if ga else "",
             '<header class="wrap top"><a class="mark" href="%s"><img src="%s" alt="" width="34" height="34">%s</a>%s%s%s</header>'
             % ("../" if sub else "./", a("icon.svg"), NAME, nav, links, repo),
-            '<main id="main" class="wrap">'] + (install(t, up, release) if sub else home(t, up, code, assets, base)) + [
-            support(t, up, assets),
+            '<main id="main" class="wrap">'] + (
+                privacy(t, ga) if kind == "privacy" else install(t, up, release) if sub else home(t, up, code, assets, base)) + [
+            support(t, up, assets) if kind != "privacy" else "",
             '</main>', '<footer class="wrap">%s</footer>' % "".join("<p>%s</p>" % p for p in foot), '</body>', '</html>', '']
     return "\n".join(head + body)
 
@@ -405,7 +457,7 @@ def fetch_font(text):
     print("build_site: title font with %d letters, %d bytes" % (len(want), len(data)))
 
 
-def build(out, base):
+def build(out, base, ga=GA_ID):
     reg = i18n.load_registry(base)
     text = i18n.load_site(reg, base)
     release = load_release(out / "firmware")
@@ -429,11 +481,11 @@ def build(out, base):
         (out / assets[path.name]).write_bytes(data)
     shutil.copyfile(ASSETS / "font" / "OFL.txt", out / "assets" / "OFL.txt")
     for code in text:
-        for kind in ("home", "install"):
-            dest = out / reg["by_code"][code]["site"]["dir"] / ("install" if kind == "install" else "") / "index.html"
+        for kind in KINDS:
+            dest = out / reg["by_code"][code]["site"]["dir"] / KINDS[kind] / "index.html"
             dest.parent.mkdir(parents=True, exist_ok=True)
-            dest.write_text(page(reg, text, code, kind, release, assets, base), encoding="utf-8")
-    pages = [reg["by_code"][c]["site"]["dir"] + sub for sub in ("", "install/") for c in text]
+            dest.write_text(page(reg, text, code, kind, release, assets, base, ga), encoding="utf-8")
+    pages = [reg["by_code"][c]["site"]["dir"] + sub for sub in KINDS.values() for c in text]
     (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n'
                                      % "".join("<url><loc>%s</loc></url>\n" % (BASE + x) for x in pages), encoding="utf-8")
     (out / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: %ssitemap.xml\n" % BASE, encoding="utf-8")
@@ -445,6 +497,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--out", type=Path, help="the folder to write, with firmware/ in it")
     p.add_argument("--i18n", type=Path, default=i18n.I18N_DIR, help="another copy of i18n/")
+    p.add_argument("--ga", default=GA_ID, metavar="ID", help="another Google Analytics stream, for a test")
     p.add_argument("--serve", type=int, nargs="?", const=8034, metavar="PORT", help="show it on this computer")
     p.add_argument("--font", action="store_true", help="fetch the title font again")
     a = p.parse_args()
@@ -453,7 +506,7 @@ def main():
         return
     if not a.out:
         p.error("--out is needed")
-    build(a.out, a.i18n)
+    build(a.out, a.i18n, a.ga)
     if a.serve:
         print("build_site: http://localhost:%d/" % a.serve)
         http.server.ThreadingHTTPServer(("127.0.0.1", a.serve), functools.partial(

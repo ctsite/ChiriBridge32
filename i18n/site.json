@@ -331,7 +331,109 @@
     "esptool_p": "Where the browser can't do it, write the firmware from a terminal with [esptool](https://docs.espressif.com/projects/esptool/) 5 or later (`pip install esptool`). Download the files and run the command in the same folder.",
     "esptool_factory": "For a first install, which erases all settings:",
     "esptool_parts": "To keep the settings:",
-    "inst_foot": "The installer is [ESP Web Tools](https://github.com/esphome/esp-web-tools) {ewt}, under the [Apache-2.0 licence]({license})."
+    "inst_foot": "The installer is [ESP Web Tools](https://github.com/esphome/esp-web-tools) {ewt}, under the [Apache-2.0 licence]({license}).",
+    "foot_privacy": "Privacy",
+    "foot_analytics": "Analytics settings",
+    "ga_label": "Analytics",
+    "ga_text": "To improve this site and the installer, may it count your visit with Google Analytics? It uses cookies. Nothing is sent to Google unless you allow it.",
+    "ga_decline": "Decline",
+    "ga_allow": "Allow",
+    "pv_title": "Privacy: what the bridge and this site send | ChiriBridge32",
+    "pv_desc": "What a ChiriBridge32 bridge and this website send, to whom, and how to stop it. Neither sends statistics unless you agree.",
+    "pv_h1": "Privacy",
+    "pv_date": "Last changed on 31 December 2026, for version 0.4.0.",
+    "pv_lead": "ChiriBridge32 is a small board in your home, and this website. This page says what each of them sends, to whom, and how to stop it. Neither sends anything for statistics unless you say yes.",
+    "pv_bridge_h": "The bridge",
+    "pv_bridge": [
+      [
+        "What stays on the bridge",
+        "Your Wi-Fi password, the sign-in to your Roborock account, your robots’ keys and the camera’s PIN, if you let it remember that, are stored on the bridge and used only where they belong. The password of your Roborock account is not kept, only what the sign-in returned. A settings backup contains the passwords of Wi-Fi and MQTT, so keep that file somewhere safe; the account’s sign-in, the robots’ keys and the PIN are left out of it."
+      ],
+      [
+        "Roborock",
+        "The bridge signs in to Roborock’s servers with your account, as the Roborock app does. It asks them for your robots, routines and schedules, and passes on what a robot reports. It speaks to a robot on your own network where it can, and through Roborock’s servers where it can’t. What those servers keep is covered by Roborock’s privacy policy."
+      ],
+      [
+        "Live video",
+        "The picture goes straight from the robot to your browser and never through the bridge. Where the two can’t reach each other, it goes through a relay of Roborock’s. Neither the bridge nor this project records it."
+      ],
+      [
+        "Updates and time",
+        "When you check for an update or install one, the bridge reads from chiribridge32.ctsite.cc. It also looks there for a new version by itself, shortly after each start and then about once a day. Cloudflare delivers this site and sees the IP address of every request, as with any website. The bridge sets its clock from public time servers (pool.ntp.org and time.google.com). None of these requests says anything about your robots."
+      ]
+    ],
+    "pv_stats_h": "Usage statistics, only if you agree",
+    "pv_stats": [
+      "From version 0.4.0 on, the bridge’s page asks whether it may share usage statistics. Until you choose Share, nothing is sent. The answer stays on the bridge, so an update doesn’t ask again, unless its reports tell more than you were asked about. Your yes covers reports to this project only: a version that sends them somewhere else sends nothing until you turn sharing on there.",
+      "The numbers are for making the project more stable and for knowing which models to work on. A report contains:"
+    ],
+    "pv_stats_list": [
+      "the firmware version, whether it is an official one or one you built yourself, the build for the board, the update channel, and whether the board has PSRAM;",
+      "HomeKit, Matter or neither, whether a controller is paired, and whether MQTT is on;",
+      "how many robots the bridge has, their models (such as roborock.vacuum.s5), and how many of each are reached through the cloud;",
+      "how many hours the bridge has been running; how often it restarted since the last report and why: power, a restart somebody asked for, an update that was rolled back, low voltage, a crash, a hang or something else; how many hours it had run before the last crash, and where in the firmware that was (the same on every bridge with that version; a version you built yourself leaves it out);",
+      "whether it is the first report, a daily one or the one after an update, and then which version the bridge was updated from;",
+      "a random ID, made on the bridge when you agree and the same in every report until you turn sharing off. It is used for nothing else."
+    ],
+    "pv_stats_more": [
+      [
+        "What it never contains",
+        "The bridge’s log, its name or ID, MAC or IP addresses, your Wi-Fi name, the names or serial numbers of your robots, maps, rooms, schedules, pictures, your account, or anything you typed."
+      ],
+      [
+        "Where it goes",
+        "Shortly after you choose Share, then about once a day and once after an update, the bridge sends the report to a small relay on chiribridge32.ctsite.cc, run on Cloudflare. Cloudflare sees the IP address the request comes from, as for any request to this site. The relay keeps no log and stores nothing. It adds the country the request came from and passes the report to Google Analytics, a service of Google. Your IP address is not passed on. No advertising features are used."
+      ],
+      [
+        "How long",
+        "Google Analytics keeps reports that carry an ID for 14 months. After that only totals remain."
+      ],
+      [
+        "Turning it off",
+        "On Bridge Information, turn off Share Usage Statistics. The bridge deletes its ID and sends nothing more. Erasing the bridge does the same. What Is Sent, on the same page, shows the whole report."
+      ],
+      [
+        "Removing earlier reports",
+        "Before you turn sharing off, copy the ID from What Is Sent and send it in [an issue on GitHub]({issues}). The reports with that ID will be deleted. Issues are public: the ID will stand beside your GitHub name, and it tells readers nothing."
+      ],
+      [
+        "What Google does with it",
+        "[How Google uses information from sites and apps that use its services]({google})"
+      ]
+    ],
+    "pv_site_h": "This website",
+    "pv_site": "Unless you allow it, this site uses no analytics and loads nothing from Google. It uses no external fonts.",
+    "pv_site_list": [
+      "Cloudflare delivers the site, sees the IP address of each request, and may set a cookie of its own to tell people from bots.",
+      "The language you pick is remembered in your browser’s local storage."
+    ],
+    "pv_site_kept": "Your answer about analytics is remembered there, too.",
+    "pv_site_ga": [
+      [
+        "If you choose Allow",
+        "On the bar at the bottom of a page. The page then loads Google Analytics from Google, which receives your IP address with each request and, by its own account, does not store it. Analytics sets cookies (`_ga` and `_ga_…`, kept for up to two years) to recognise your browser on a later visit, and records: the pages you view, their language, how long you stay and the page that led you here; your country and region, language setting, browser, operating system and kind of device; clicks on links to GitHub, the support pages and the author’s other projects; and from the installer, that an installation started, whether it finished or failed, and with which error. Advertising features are off. The data is kept for 14 months."
+      ],
+      [
+        "Changing your answer",
+        "At any time: {choice}. The same button is at the foot of every page."
+      ]
+    ],
+    "pv_site_more": [
+      [
+        "The installer",
+        "It runs in your browser. The firmware comes from this site, and the Wi-Fi details you enter go to the board over USB only."
+      ],
+      [
+        "The demo",
+        "The bridge in it is simulated in your browser and sends nothing."
+      ],
+      [
+        "Other sites",
+        "Links to GitHub, the support pages and the author’s other projects lead to sites with their own privacy policies."
+      ]
+    ],
+    "pv_end_h": "Changes and questions",
+    "pv_end": "This page changes with the firmware; the date at the top says when. For questions, [open an issue on GitHub]({issues})."
   },
   "zh-Hant": {
     "skip": "跳到內容",
@@ -665,6 +767,108 @@
     "esptool_p": "不能用瀏覽器安裝時，在終端機用 [esptool](https://docs.espressif.com/projects/esptool/) 5 版以上（`pip install esptool`）寫入。下載檔案後，在同一個資料夾執行指令。",
     "esptool_factory": "第一次安裝，會清掉所有設定：",
     "esptool_parts": "保留設定：",
-    "inst_foot": "安裝程式是 [ESP Web Tools](https://github.com/esphome/esp-web-tools) {ewt}，以 [Apache-2.0]({license}) 授權。"
+    "inst_foot": "安裝程式是 [ESP Web Tools](https://github.com/esphome/esp-web-tools) {ewt}，以 [Apache-2.0]({license}) 授權。",
+    "foot_privacy": "隱私權",
+    "foot_analytics": "網站分析設定",
+    "ga_label": "網站分析",
+    "ga_text": "為了改善網站和安裝流程，可以用 Google Analytics 統計你的造訪嗎？它會使用 cookie。你同意之前，不會有任何資料送到 Google。",
+    "ga_decline": "拒絕",
+    "ga_allow": "同意",
+    "pv_title": "隱私權：橋接器和網站送出什麼｜ChiriBridge32",
+    "pv_desc": "ChiriBridge32 橋接器和這個網站各會送出什麼、送給誰，以及怎麼停止。沒有你的同意，兩者都不會送出統計。",
+    "pv_h1": "隱私權",
+    "pv_date": "最後修改：2026 年 12 月 31 日，配合 0.4.0 版。",
+    "pv_lead": "ChiriBridge32 是放在你家裡的一塊小板子，加上這個網站。這一頁說明兩者各會送出什麼、送給誰，以及怎麼停止。沒有你的同意，兩者都不會為了統計送出任何東西。",
+    "pv_bridge_h": "橋接器",
+    "pv_bridge": [
+      [
+        "留在橋接器上的東西",
+        "Wi-Fi 密碼、石頭帳號的登入狀態、機器人的金鑰，以及你讓它記住的攝影機 PIN 碼，都存在橋接器上，只用在該用的地方。石頭帳號的密碼不會留下，只留登入後拿到的憑證。設定備份檔裡有 Wi-Fi 和 MQTT 的密碼，請妥善保管；帳號的登入狀態、機器人的金鑰和 PIN 碼不在裡面。"
+      ],
+      [
+        "石頭的伺服器",
+        "橋接器用你的帳號登入石頭的伺服器，和石頭 App 的做法相同，用來取得你的機器人、情境和排程，以及接收機器人回報的狀態。能從家裡的網路直接連到機器人時就直接連，連不到才經過石頭的伺服器。那些伺服器保留什麼資料，以石頭的隱私權政策為準。"
+      ],
+      [
+        "即時影像",
+        "影像從機器人直接傳到你的瀏覽器，不經過橋接器。兩者無法直接連線時，會經過石頭的轉送伺服器。橋接器和這個專案都不會錄影。"
+      ],
+      [
+        "更新和時間",
+        "檢查或安裝更新時，橋接器會連到 chiribridge32.ctsite.cc。它也會自己到那裡查有沒有新版：每次啟動後不久一次，之後大約每天一次。這個網站由 Cloudflare 傳送，它會看到每個請求的 IP 位址，和任何網站一樣。橋接器向公開的時間伺服器（pool.ntp.org 和 time.google.com）對時。這些請求都不含你機器人的任何資訊。"
+      ]
+    ],
+    "pv_stats_h": "使用統計：你同意才送",
+    "pv_stats": [
+      "從 0.4.0 版起，橋接器的網頁會問你，要不要分享使用統計。在你選「分享」之前，什麼都不會送。你的回答存在橋接器上，更新後不會再問，除非報告的內容比當時問你的還多。你同意的只有送到本專案：如果換上的版本會把報告送到別的地方，它什麼都不會送，除非你在那裡另外開啟分享。",
+      "這些數字用來讓專案更穩定，也用來了解該優先處理哪些型號。一份報告的內容："
+    ],
+    "pv_stats_list": [
+      "韌體版本、是官方版本還是自己編譯的版本、給哪種開發板的版本、更新通道，以及開發板有沒有 PSRAM；",
+      "用 HomeKit、Matter 還是兩種都關閉，有沒有配對控制器，MQTT 有沒有開；",
+      "橋接器有幾台機器人、它們的型號（例如 roborock.vacuum.s5），以及每種型號有幾台是經過雲端連線；",
+      "橋接器已經運作幾小時；上次報告之後重新開機了幾次，以及原因：接上電源、有人要求的重新開機、退回更新、電壓不足、當機、停止回應或其他原因；最近一次當機之前運作了幾小時，以及當機發生在韌體的哪個位置（同一版韌體都一樣；自己編譯的版本不送這一項）；",
+      "這是第一份、每天的，還是更新後的報告；更新後的報告會寫是從哪個版本更新來的；",
+      "一組隨機編號，在你同意時由橋接器產生，關閉分享之前每份報告都帶同一組，不用在別的地方。"
+    ],
+    "pv_stats_more": [
+      [
+        "絕對沒有的內容",
+        "橋接器的紀錄、名稱或 ID、MAC 或 IP 位址、Wi-Fi 名稱、機器人的名稱或序號、地圖、房間、排程、影像、你的帳號，或任何你輸入的內容。"
+      ],
+      [
+        "送到哪裡",
+        "選了「分享」後不久送第一次，之後大約每天一次，更新後另外一次。橋接器把報告送到 chiribridge32.ctsite.cc 上的一個小型轉送程式，它在 Cloudflare 上執行。Cloudflare 會看到請求來自哪個 IP 位址，和這個網站的任何請求一樣。轉送程式不留紀錄，也不儲存任何東西；它加上請求來自哪個國家，再把報告轉給 Google 的服務 Google Analytics。你的 IP 位址不會轉給 Google。沒有使用任何廣告功能。"
+      ],
+      [
+        "保留多久",
+        "帶有編號的報告，Google Analytics 保留 14 個月，之後只剩彙總的數字。"
+      ],
+      [
+        "怎麼關閉",
+        "在「橋接器資訊」關掉「分享使用統計」。橋接器會刪除它的編號，之後不再送出任何東西。清除橋接器也有同樣的效果。同一頁的「送出的內容」會顯示完整的報告。"
+      ],
+      [
+        "刪除已送出的報告",
+        "關閉分享之前，先從「送出的內容」複製編號，[到 GitHub 開一個 issue]({issues}) 並附上它，帶有那組編號的報告就會被刪除。issue 是公開的：編號會和你的 GitHub 名稱一起出現，但別人無法從它得知任何事。"
+      ],
+      [
+        "Google 怎麼使用",
+        "[Google 如何使用來自採用其服務的網站和應用程式的資訊]({google})"
+      ]
+    ],
+    "pv_site_h": "這個網站",
+    "pv_site": "除非你同意，這個網站不使用分析工具，也不從 Google 載入任何東西。網站不使用外部字型。",
+    "pv_site_list": [
+      "網站由 Cloudflare 傳送，它會看到每個請求的 IP 位址，也可能設定它自己的 cookie 來分辨真人和機器人。",
+      "你選的語言記在瀏覽器的本機儲存空間裡。"
+    ],
+    "pv_site_kept": "你對網站分析的回答也記在本機儲存空間裡。",
+    "pv_site_ga": [
+      [
+        "如果你選了「同意」",
+        "在頁面底部的那一列選了之後，網頁會從 Google 載入 Google Analytics；Google 會收到每個請求的 IP 位址，依它的說明不會儲存。Analytics 會設定 cookie（`_ga` 和 `_ga_…`，最長保留兩年），用來在你下次造訪時認出同一個瀏覽器，並記錄：你看了哪些頁面、頁面的語言、停留多久，以及你是從哪個網頁來的；你的國家和地區、語言設定、瀏覽器、作業系統和裝置類型；你點了哪些前往 GitHub、贊助頁面和作者其他專案的連結；以及在安裝程式裡，安裝已開始、成功或失敗，以及錯誤的種類。廣告功能是關閉的。資料保留 14 個月。"
+      ],
+      [
+        "改變回答",
+        "隨時可以：{choice}。每一頁的頁尾都有同一個按鈕。"
+      ]
+    ],
+    "pv_site_more": [
+      [
+        "安裝程式",
+        "它在你的瀏覽器裡執行。韌體來自這個網站；你輸入的 Wi-Fi 資料只會經由 USB 送到開發板上。"
+      ],
+      [
+        "線上試用",
+        "裡面的橋接器是在你的瀏覽器裡模擬的，不會送出任何東西。"
+      ],
+      [
+        "其他網站",
+        "前往 GitHub、贊助頁面和作者其他專案的連結會離開這個網站，那些網站各有自己的隱私權政策。"
+      ]
+    ],
+    "pv_end_h": "修改和問題",
+    "pv_end": "這一頁會隨著韌體修改，最上面的日期是最後修改的時間。有問題請[到 GitHub 開 issue]({issues})。"
   }
 }

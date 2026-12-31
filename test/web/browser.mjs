@@ -78,13 +78,13 @@ export async function browser() {
           if (whole) await c('Emulation.setDeviceMetricsOverride', {width, height, deviceScaleFactor: 2, mobile: width < 600});
         },
         // In place of a server outside the home: answer(url, request) gives
-        // {body}, or nothing where there is no connection; after: how many
+        // {body, type}, or nothing where there is no connection; after: how many
         // milliseconds later.
         async serve(prefix, answer) {
           on.push(m => {
             if (m.sessionId !== sessionId || m.method !== 'Fetch.requestPaused') return;
             const {requestId, request} = m.params, a = answer(request.url, request);
-            if (a) setTimeout(() => c('Fetch.fulfillRequest', {requestId, responseCode: a.status || 200, responseHeaders: [{name: 'Access-Control-Allow-Origin', value: '*'}], body: Buffer.from(a.body).toString('base64')}), a.after || 0);
+            if (a) setTimeout(() => c('Fetch.fulfillRequest', {requestId, responseCode: a.status || 200, responseHeaders: [{name: 'Access-Control-Allow-Origin', value: '*'}, ...(a.type ? [{name: 'Content-Type', value: a.type}] : [])], body: Buffer.from(a.body).toString('base64')}), a.after || 0);
             else c('Fetch.failRequest', {requestId, errorReason: 'InternetDisconnected'});
           });
           await c('Fetch.enable', {patterns: [{urlPattern: prefix + '*'}]});

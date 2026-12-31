@@ -592,6 +592,10 @@
     ['POST', 'restart', () => restart('restart')],
     ['GET', 'logs', (d, q) => ({lines: lines.filter(l => l.seq > (+q.get('after') || 0)), seq})],
 
+    // Nothing here is worth counting, so the page never asks about it.
+    ['GET', 'usage', () => no(404, 'not_found')],
+    ['PUT', 'usage', () => no(404, 'not_found')],
+
     ['GET', 'network', network],
     ['PUT', 'network', d => {
       const host = d.hostname === null ? G.network.default_hostname : d.hostname ?? G.network.hostname;

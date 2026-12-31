@@ -24,7 +24,7 @@ let checks = 0, failed = 0;
 const ok = (c, what, more) => { checks++; if (!c) { failed++; console.log('FAILED: ' + what + (more === undefined ? '' : ': ' + JSON.stringify(more).slice(0, 700))); } };
 
 // Only what the pages read of a release; the files in it are empty.
-const STATES = {none: null, beta: '1.0.0-beta.3', stable: '1.0.0'};
+const STATES = {none: null, beta: '1.0.0-beta.3', stable: '1.0.0'}, GA = {beta: 'G-0000000000'};
 for (const [state, version] of Object.entries(STATES)) {
   const dir = join(tmp, state), firmware = join(dir, 'firmware');
   if (version) {
@@ -33,7 +33,7 @@ for (const [state, version] of Object.entries(STATES)) {
     for (const f of [...parts.map(p => p.path), `${version}/chiribridge32-${version}-esp32s3-factory.bin`]) writeFileSync(join(firmware, f), '');
     writeFileSync(join(firmware, 'manifest-esp32s3.json'), JSON.stringify({name: 'ChiriBridge32', version, builds: [{chipFamily: 'ESP32-S3', parts}]}));
   }
-  execFileSync('python3', ['-B', join(ROOT, 'tools/build_site.py'), '--out', dir], {stdio: ['ignore', 'pipe', 'pipe']});
+  execFileSync('python3', ['-B', join(ROOT, 'tools/build_site.py'), '--out', dir, '--ga', GA[state] || ''], {stdio: ['ignore', 'pipe', 'pipe']});
 }
 
 const TYPES = {'.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.json': 'application/json'};
@@ -45,7 +45,7 @@ const server = createServer((q, r) => {
 });
 await new Promise(r => server.listen(0, '127.0.0.1', r));
 const HOST = `http://127.0.0.1:${server.address().port}`, T = JSON.parse(readFileSync(join(ROOT, 'i18n/site.json'), 'utf8'));
-const LANGS = {'': ['en', 'en-US', 'en'], 'zh-TW/': ['zh-Hant', 'zh-TW', 'zh-Hant-TW']}, PAGES = ['', 'install/'];
+const LANGS = {'': ['en', 'en-US', 'en'], 'zh-TW/': ['zh-Hant', 'zh-TW', 'zh-Hant-TW']}, PAGES = ['', 'install/', 'privacy/'], KEY = {'': '', 'install/': 'inst_', 'privacy/': 'pv_'};
 const PAY = [...readFileSync(join(ROOT, '.github/FUNDING.yml'), 'utf8').matchAll(/https:\S+/g)].map(m => m[0]);   // the same as GitHub's button
 
 const LOOK = `(()=>{const W=document.documentElement.clientWidth,seen=e=>e.getClientRects().length&&e.checkVisibility({visibilityProperty:true}),box=e=>{const r=e.getBoundingClientRect();return [r.left,r.top,r.right,r.bottom].map(Math.round)},all=s=>[...document.querySelectorAll(s)].filter(seen);
@@ -77,7 +77,7 @@ async function look(state, dir, page, width, dark) {
   await p.until('[...document.images].every(i=>i.complete)', 'the pictures');
   await p.run('document.fonts.ready.then(()=>true)');
   const r = await p.run(LOOK), faint = await p.run(FAINT);
-  ok(r.lang === html && r.title === (page ? t.inst_title : t.title), `${who}: language and title`, [r.lang, r.title]);
+  ok(r.lang === html && r.title === t[KEY[page] + 'title'], `${who}: language and title`, [r.lang, r.title]);
   ok(r.wide <= 0 && !r.out.length, `${who}: fits`, [r.wide, r.out]);
   ok(r.heads[0] === 1 && r.heads.filter(h => h === 1).length === 1 && r.heads.every((h, i) => !i || h <= r.heads[i - 1] + 1), `${who}: headings`, r.heads);
   ok(new Set(r.ids).size === r.ids.length, `${who}: every id once`, r.ids);
@@ -89,11 +89,15 @@ async function look(state, dir, page, width, dark) {
   ok(r.top.every((x, i) => !i || x[0] >= r.top[i - 1][2] - 1 && Math.abs((x[1] + x[3]) - (r.top[0][1] + r.top[0][3])) < 4), `${who}: the header is one line`, r.top);
   ok(r.last === REPO && r.top.at(-1)[2] <= width && r.end - r.top.at(-1)[2] < 12, `${who}: the repository at the upper right`, [r.last, r.top.at(-1), r.end]);
   ok((r.ver || null) === version || width <= 520, `${who}: with the version`, r.ver);
-  ok(r.low === 'support' && PAY.length === 2 && PAY.every((u, i) => r.pay[i].replace(/\/$/, '') === u), `${who}: ways to support it at the end`, r.pay);
+  if (page !== 'privacy/') ok(r.low === 'support' && PAY.length === 2 && PAY.every((u, i) => r.pay[i].replace(/\/$/, '') === u), `${who}: ways to support it at the end`, r.pay);
   const kin = ['kazebridge32', 'namibridge32', 'zigrouter'].map(s => `https://${s}.ctsite.cc/${dir}`);
-  ok((page ? r.line : r.kin.map(k => k[1])).join() === kin.join() && r.kin.every(k => k[2]), `${who}: the sister projects`, [r.kin, r.line]);
+  if (page !== 'privacy/') ok((page ? r.line : r.kin.map(k => k[1])).join() === kin.join() && r.kin.every(k => k[2]), `${who}: the sister projects`, [r.kin, r.line]);
   ok(page || r.order.endsWith('demo,family,support'), `${who}: sister projects come after everything else`, r.order);
-  if (page) {
+  if (page === 'privacy/') ok(['bridge', 'statistics', 'website', 'questions'].every(x => r.ids.includes(x)) && !r.pay.length, `${who}: its parts`, r.ids);
+  // Without a stream nothing of analytics is left, and nobody is asked on another host.
+  const code_ = readFileSync(join(tmp, state, dir, page, 'index.html'), 'utf8');
+  ok(/analytics-|consent|gtag|G-0/.test(code_) === !!GA[state] && !await p.run(`!!document.querySelector('.consent')`), `${who}: analytics only where there is a stream`);
+  if (page === 'install/') {
     ok(r.install === !!version && r.files.every(f => f.startsWith(`${HOST}/${state}/firmware/${version}/`)) && r.files.length === (version ? 5 : 0), `${who}: installs what is released`, r.files);
     ok(!version || r.vers[0].includes(version) && r.notes === `${REPO}/releases/tag/${version}` && (r.vers.length === 2) === (state === 'beta'), `${who}: names the version, and says when it is a beta`, [r.vers, r.notes]);
   }
@@ -123,7 +127,46 @@ try {
     ok(u.startsWith('https://'), 'an address without https', u);
   }
   const map = readFileSync(join(tmp, 'none/sitemap.xml'), 'utf8'), places = [...map.matchAll(/<loc>([^<]+)</g)].map(m => m[1].replace(SITE, ''));
-  ok(places.length === 4 && places.every(x => existsSync(join(tmp, 'none', x, 'index.html'))) && readFileSync(join(tmp, 'none/robots.txt'), 'utf8').includes(SITE + 'sitemap.xml'), 'the site map', places);
+  ok(places.length === 6 && places.every(x => existsSync(join(tmp, 'none', x, 'index.html'))) && readFileSync(join(tmp, 'none/robots.txt'), 'utf8').includes(SITE + 'sitemap.xml'), 'the site map', places);
+  // The question about analytics, at the site's own address: nothing of
+  // Google's before a yes, and nothing after it was taken back.
+  for (const [width, dark, lang] of [[320, false, 'en'], [390, true, 'zh-Hant'], [1280, false, 'en']]) {
+    const p = await b.page({width, height: 844, dark, lang, calm: true}), t = T[lang], dir = lang === 'en' ? '' : 'zh-TW/', asked = [], who = `analytics ${width}`;
+    await p.serve('https://', url => {
+      asked.push(url);
+      if (!url.startsWith(SITE)) return {body: ''};
+      const f = join(tmp, 'beta', new URL(url).pathname, url.split(/[?#]/)[0].endsWith('/') ? 'index.html' : '');
+      return existsSync(f) ? {body: readFileSync(f), type: TYPES[extname(f)]} : {status: 404, body: ''};
+    });
+    const google = () => asked.filter(u => !u.startsWith(SITE)), bar = `document.querySelector('.consent')`, go = async x => { await p.call('Page.navigate', {url: SITE + dir + x}); await p.until(`document.readyState==='complete'&&!!document.querySelector('footer')`, who); };
+    const sent = () => p.run(`(window.dataLayer||[]).map(x=>[...x]).filter(x=>x[0]==='event').map(x=>x[1])`);
+    await go('');
+    await p.until(`!!${bar}`, 'the question');
+    const r = await p.run(`(()=>{const [a,b]=[...${bar}.querySelectorAll('button')].map(e=>[e.getBoundingClientRect(),getComputedStyle(e)]);return {same:Math.abs(a[0].width-b[0].width)<1&&a[1].backgroundColor===b[1].backgroundColor&&a[1].color===b[1].color,h:a[0].height,wide:document.documentElement.scrollWidth-document.documentElement.clientWidth,text:${bar}.innerText}})()`);
+    ok(r.same && r.h >= 44 && r.wide <= 0 && r.text.includes(t.ga_text), `${who}: both answers look the same`, r);
+    ok(!(await p.run(FAINT)).length, `${who}: easy to read`, await p.run(FAINT));
+    if (SHOTS) await p.shot(join(SHOTS, `consent-${width}.png`));
+    await p.run(`window.scrollTo(0,1e6)`);
+    await sleep(200);
+    ok(await p.run(`[...document.querySelectorAll('footer a,footer button')].every(e=>!e.offsetParent||e.getBoundingClientRect().bottom<=${bar}.getBoundingClientRect().top+1||${width}>=760)`), `${who}: the page's end can be reached`);
+    ok(!google().length && !await p.run('document.cookie'), `${who}: nothing before an answer`, google());
+    await p.run(`${bar}.querySelector('[data-consent=denied]').click()`);
+    await go('privacy/');
+    await sleep(200);
+    ok(!await p.run(`!!${bar}`) && !google().length, `${who}: no is kept`);
+    await p.run(`document.querySelector('#website [data-consent-reset]').click()`);
+    await p.until(`!!${bar}`, 'asked again');
+    await p.run(`${bar}.querySelector('[data-consent=granted]').click()`);
+    await p.until(`!!window.chbTrack`, 'allowed');
+    await sleep(200);
+    ok(google().length === 1 && google()[0] === 'https://www.googletagmanager.com/gtag/js?id=G-0000000000' && (await sent()).join() === 'page_view', `${who}: yes loads it once`, [google(), await sent()]);
+    await p.run(`document.addEventListener('click',e=>e.preventDefault());document.querySelector('.repo').click()`);
+    ok((await sent()).join() === 'page_view,link_click', `${who}: a link outside`, await sent());
+    await p.run(`document.cookie='_ga=1;path=/;domain=chiribridge32.ctsite.cc';document.querySelector('footer [data-consent-reset]').click()`);
+    ok(await p.run(`!window.chbTrack&&window['ga-disable-G-0000000000']===true&&!/_ga/.test(document.cookie)`), `${who}: taken back`);
+    ok(!p.errors.length, `${who}: no script errors`, p.errors);
+    await p.close();
+  }
   // A first visit goes to the browser's language, one picked stays.
   const p = await b.page({lang: 'zh-TW', width: 1100});
   await p.call('Page.navigate', {url: `${HOST}/none/`});
