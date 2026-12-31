@@ -855,9 +855,9 @@ class Home:
         except (asyncio.IncompleteReadError, ConnectionError):
             return False
 
-    async def call(self, method, params=(), number=20000, more=None, wait=1.0):
+    async def call(self, method, params=(), number=20000, more=None, wait=1.0, ts=None):
         self.seq += 1
-        ts = int(time.time())
+        ts = ts or int(time.time())
         q = dict({"id": number, "method": method, "params": list(params)}, **(more or {}))
         self.write(self.wire.make(4, json.dumps({"dps": {"101": json.dumps(q)}, "t": ts}).encode(), self.seq,
                                   random.randrange(99999), ts))
@@ -1261,6 +1261,23 @@ async def test_home():
                     h = Home(u.local_key, "1.0")
                     check(await h.open(u.local, hello))
                     check((await h.call("get_serial_number"))[0]["serial_number"], u.sn)
+            # One time in 256 another robot's key opens a request to something
+            # that ends as it should. Here at such a time, which soon comes.
+            sim.o.clock = 0
+            for ts in range(int(time.time()), int(time.time()) + 9999):
+                h = Home(u.local_key, "1.0")
+                h.write = lambda raw: made.append(raw)
+                h.read = lambda wait: asyncio.sleep(0)
+                made = []
+                await h.call("get_serial_number", ts=ts)
+                try:
+                    cloud.unseal(cloud.frame_read(made[0]), sim.unit("old").local_key)
+                    break
+                except cloud.Refused:
+                    pass
+            h = Home(u.local_key, "1.0")
+            check(await h.open(u.local, False))
+            check((await h.call("get_serial_number", ts=ts) or [{}])[0].get("serial_number"), u.sn, "the wrong key fits by chance")
             L01 = Home(u.local_key)
             check(await L01.open(u.local), None, "ignores the newer hello, as the old ones do")
             L01.wire = Wire(u.local_key)

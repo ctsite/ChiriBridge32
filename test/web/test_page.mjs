@@ -658,6 +658,7 @@ const FLOWS = {
       for (const h of all) {
         await p.run(`location.hash=${JSON.stringify(h)}`);
         await sleep(900);
+        await p.until(`document.body.innerText.length>40`, '', 8000).catch(() => {});
         const r = await p.run(`(()=>{const w=document.documentElement,t=document.body.innerText,small=[...document.querySelectorAll('button,a,input,select')].filter(e=>e.offsetParent&&!e.closest('.sheet')).map(e=>{
           const b=e.getBoundingClientRect(),s=getComputedStyle(e,'::after'),l=e.closest('label,.r,.pw');return [e.innerText.trim().slice(0,20)||e.getAttribute('aria-label')||e.id,Math.round(b.height),Math.round(b.width),s.content!=='none'&&s.position==='absolute',!!l]}).filter(x=>(x[1]<43.5||x[2]<43.5)&&!x[3]&&!x[4]);
           return {over:w.scrollWidth-w.clientWidth,bad:(/undefined|NaN|\\[object|\\{[a-z]+\\}/.exec(t)||[])[0],small,len:t.length}})()`);

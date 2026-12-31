@@ -1133,9 +1133,14 @@ class Simulation:
             for u in [s.unit] if s.unit else s.units:
                 try:
                     plain = unseal(f, u.local_key, s.nonces)
+                    # One time in 256 another robot's key gives an end that looks right.
+                    if len(s.units) > 1:
+                        json.loads(plain)
                     break
                 except Refused as e:
                     why = e
+                except ValueError:
+                    why = Refused("a request that is no JSON")
             else:
                 raise why
             if not s.unit:
