@@ -13,7 +13,7 @@ What the bridge speaks with a robot and with Roborock's cloud. The maker publish
 
 The bridge handles protocol `1.0` ("V1") and, on the home network, `L01`. Robots whose product says `A01` or `B01` (washers, wet and dry cleaners, the Q7 and Q10 series of 2025) speak another protocol; the page lists them as not supported yet.
 
-**On real robots so far:** a Qrevo MaxV (`a87`), which speaks `1.0` at home, and an `a288` (Saros 20 or 20X), which speaks `L01` there: signing in, both connections, reading everything the page shows, and live video straight from the robot. What else was checked, and how, is in [testing.md](testing.md).
+What was checked, and how, is in [testing.md](testing.md).
 
 ## The account
 

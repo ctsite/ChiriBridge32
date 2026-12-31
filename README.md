@@ -16,7 +16,7 @@ A bridge for Roborock robot vacuums on an ESP32-S3. It has a page of its own wit
 
 It works with robots of Roborock's protocol 1.0, which is most vacuums up to 2025. The Q7 and Q10 series of 2025, washers and wet and dry cleaners speak another one and aren't supported yet.
 
-**State:** new. It was tested on a board with two real robots, a Qrevo MaxV and an `a288` (Saros 20 or 20X), and with a simulated cloud and simulated robots ([docs/testing.md](docs/testing.md)).
+The project grew out of the Homebridge plugin [homebridge-roborock-vacuum](https://github.com/tasict/homebridge-roborock-vacuum), where most models have been used with the same protocol. How the bridge itself is tested is in [docs/testing.md](docs/testing.md).
 
 ## What you need
 

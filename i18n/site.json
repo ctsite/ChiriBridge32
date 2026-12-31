@@ -160,7 +160,7 @@
     "fit_h": "Which robots work",
     "fit_p": "Robot vacuums that use the Roborock app and version 1.0 of its protocol, which most models do. After you sign in, the list says for each robot on your account whether it works.",
     "fit_no": "The Q7 and Q10 series of 2025, such as the Q7 M5, speak another protocol. Like wet and dry cleaners and washing machines, they aren't supported in this version. The earlier Q7 and Q7 Max are.",
-    "fit_beta": "It has been tried with two real robots, one of them a Qrevo MaxV. Other models may differ in what they can do. The Roborock app keeps working alongside it.",
+    "fit_beta": "What you can do depends on the model: live video, for example, needs one with a camera. The Roborock app keeps working alongside it.",
     "need_h": "What you need",
     "need_l": [
       [
@@ -494,7 +494,7 @@
     "fit_h": "哪些機器人可以用",
     "fit_p": "用石頭 App、通訊協定是 1.0 的掃地機器人，大多數機型都是。登入之後，清單會寫出帳號裡每一台能不能用。",
     "fit_no": "2025 年推出的 Q7、Q10 系列（例如 Q7 M5）用的是另一種協定，和洗地機、洗衣機一樣，這一版還不支援。較早的 Q7、Q7 Max 可以用。",
-    "fit_beta": "已經用兩款真的石頭掃地機器人測過，其中一款是 Qrevo MaxV。其他機型能用的功能可能不同。遇到問題時，石頭 App 照常可用。",
+    "fit_beta": "能用哪些功能依機型而定，例如要有攝影機才能看即時影像。石頭 App 也照常可以用。",
     "need_h": "準備這些就能開始",
     "need_l": [
       [
