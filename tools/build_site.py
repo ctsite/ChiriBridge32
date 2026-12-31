@@ -63,7 +63,7 @@ EWT_DIR = "assets/esp-web-tools-%s" % EWT_VERSION
 # visitor allows it. The ID is public: every page that asks has it. The
 # bridges' reports go to a stream of their own, which only their relay knows
 # (docs/usage-statistics.md). "" builds a site without analytics.
-GA_ID = ""
+GA_ID = "G-4B4QBTPLRS"
 GOOGLE = "https://www.google.com/policies/privacy/partners/"
 
 # The title font, and the strings set in it.
