@@ -347,7 +347,7 @@ class Vac:
         self.b, self.dev = bridge, dev
         self.id, self.robot, self.model = dev["id"], dev["robot"], dev["model"]
         self.name = dev["name"]
-        self.show = set()
+        self.show = {"scenes", "dock", "is_done", "is_stuck"}  # as chb_core_add()
         self.slug = self.make_slug()
         init = self.robot.call("app_get_init_status")
         dock = self.robot.call("get_status")[0].get("dock_type", -1)

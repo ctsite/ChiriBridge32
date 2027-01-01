@@ -35,7 +35,7 @@ The accessory's details show Roborock as the manufacturer, the model, the serial
 
 ## What you can add
 
-Choose these on the robot's page, under **In Apple Home**. Only what the robot and its dock can do is offered. A new robot starts with Return to dock, Cleaning finished and Error or stuck.
+Choose these on the robot's page, under **In Apple Home**. Only what the robot and its dock can do is offered. A new robot starts with a switch for each routine, Return to dock, Cleaning finished and Error or stuck. One added with version 0.4.0 or earlier started without the routines; turn them on there if you want them.
 
 | Choice | In Apple Home | What it does |
 |---|---|---|

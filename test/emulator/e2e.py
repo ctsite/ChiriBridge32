@@ -171,6 +171,7 @@ def part_robots():
     d = api("GET", f"/api/vacs/{v['Dusty']['id']}")[1]
     ok("detail", len(d["rooms"]) > 3 and "camera" in d["caps"] and "wash" in d["caps"], d["caps"])
     ok("room names", all(x["name"] for x in d["rooms"]), d["rooms"])
+    ok("what a new robot shows in Apple Home", {k for k, on in d["show"].items() if on} == {"scenes", "dock", "is_done", "is_stuck"}, d["show"])
     ok("rename", api("PATCH", f"/api/vacs/{d['id']}", {"name": "樓下"})[0] == 200 and "樓下" in vacs())
     ok("and back", api("PATCH", f"/api/vacs/{d['id']}", {"name": "Dusty"})[0] == 200)
     ok("show", api("PATCH", f"/api/vacs/{d['id']}", {"show": {"rooms": True}})[0] == 200)

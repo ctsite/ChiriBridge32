@@ -822,8 +822,9 @@ esp_err_t chb_core_add(const char *id)
             x->dock = -1;
             x->v.shared = d->f.shared;
             x->v.aid = (uint16_t)aid;
-            // Useful to most, and few enough to keep the Home app tidy.
-            x->v.show = CHB_SHOW_DOCK | CHB_SHOW_IS_STUCK | CHB_SHOW_IS_DONE;
+            // Useful to most, and few enough to keep the Home app tidy. The
+            // routines are the person's own, made to be started by hand.
+            x->v.show = CHB_SHOW_SCENES | CHB_SHOW_DOCK | CHB_SHOW_IS_STUCK | CHB_SHOW_IS_DONE;
             err = core_adopt(x, &slot);
         }
         break;
